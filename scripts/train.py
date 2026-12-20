@@ -26,18 +26,19 @@ def main():
     p.add_argument("--batch-size", type=int, default=32)
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--class-weight", action="store_true")
+    p.add_argument("--input-autotune", action="store_true", help="Use TensorFlow input pipeline autotuning")
     args = p.parse_args()
     if args.head_epochs < 1 or args.fine_epochs < 1 or args.head_epochs + args.fine_epochs > 50:
         p.error("Use positive stage lengths totaling at most 50 epochs")
     tf.keras.utils.set_random_seed(args.seed)
     rows = load_manifest(args.manifest)
-    train = make_dataset(rows, args.dataset, "train", args.batch_size, args.seed)
-    val = make_dataset(rows, args.dataset, "validation", args.batch_size, args.seed)
+    train = make_dataset(rows, args.dataset, "train", args.batch_size, args.seed, input_autotune=args.input_autotune)
+    val = make_dataset(rows, args.dataset, "validation", args.batch_size, args.seed, input_autotune=args.input_autotune)
     out = args.out / args.model
     out.mkdir(parents=True, exist_ok=True)
     if (out / "best.h5").exists():
         raise FileExistsError(f"Run exists at {out}; use a different --out directory")
-    config = {**vars(args), "tensorflow": tf.__version__, "devices": [str(d) for d in tf.config.list_physical_devices()]}
+    config = {**vars(args), "tensorflow": tf.__version__, "cudnn_autotune_env": os.environ.get("TF_CUDNN_USE_AUTOTUNE"), "devices": [str(d) for d in tf.config.list_physical_devices()]}
     config = {k: str(v) if isinstance(v, Path) else v for k, v in config.items()}
     (out / "config.json").write_text(json.dumps(config, indent=2), encoding="utf-8")
     model, base = build_model(args.model)

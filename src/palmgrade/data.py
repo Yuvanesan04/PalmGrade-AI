@@ -51,7 +51,7 @@ def balanced_class_weights(rows):
     return {i: total / (len(CLASSES) * counts[i]) for i in range(len(CLASSES))}
 
 
-def make_dataset(rows, image_root, split, batch_size=32, seed=42, image_size=(224, 224)):
+def make_dataset(rows, image_root, split, batch_size=32, seed=42, image_size=(224, 224), input_autotune=False):
     """Create a deterministic-order evaluation pipeline or augmented training pipeline."""
     import tensorflow as tf
 
@@ -65,8 +65,9 @@ def make_dataset(rows, image_root, split, batch_size=32, seed=42, image_size=(22
     ds = tf.data.Dataset.from_tensor_slices((paths, labels))
     options = tf.data.Options()
     options.experimental_deterministic = True
-    options.threading.private_threadpool_size = 4
-    options.threading.max_intra_op_parallelism = 1
+    if not input_autotune:
+        options.threading.private_threadpool_size = 4
+        options.threading.max_intra_op_parallelism = 1
     ds = ds.with_options(options)
     if split == "train":
         ds = ds.shuffle(len(selected), seed=seed, reshuffle_each_iteration=True)
@@ -76,7 +77,7 @@ def make_dataset(rows, image_root, split, batch_size=32, seed=42, image_size=(22
         image = tf.image.resize(tf.cast(image, tf.float32), image_size, antialias=True)
         return tf.clip_by_value(image, 0.0, 255.0), label
 
-    ds = ds.map(decode, num_parallel_calls=4)
+    ds = ds.map(decode, num_parallel_calls=tf.data.AUTOTUNE if input_autotune else 4)
     if split == "train":
         augmentation = tf.keras.Sequential([
             tf.keras.layers.RandomFlip("horizontal", seed=seed),
@@ -84,5 +85,5 @@ def make_dataset(rows, image_root, split, batch_size=32, seed=42, image_size=(22
             tf.keras.layers.RandomZoom(0.1, fill_mode="reflect", seed=seed + 2),
         ])
         ds = ds.map(lambda image, label: (tf.clip_by_value(augmentation(image, training=True), 0.0, 255.0), label), num_parallel_calls=1)
-    return ds.batch(batch_size).prefetch(2)
+    return ds.batch(batch_size).prefetch(tf.data.AUTOTUNE if input_autotune else 2)
 

@@ -57,3 +57,23 @@ AI assistance supported implementation, auditing, automation and report drafting
 A second dashboard in `docs/` runs the selected model locally in the browser using ONNX Runtime Web. GitHub Pages serves the static files. Image data stays in the browser. Camera access requires HTTPS and user permission.
 
 To regenerate the browser artifact after model selection, install `tf2onnx==1.16.1` and `onnxruntime==1.18.1` in a compatible TensorFlow 2.15 environment, then run `python scripts/export_web.py`. The script checks ONNX output against TensorFlow on a validation image. Serve `docs/` with `python -m http.server --directory docs` for local testing. The Streamlit dashboard remains available through `streamlit run app.py`.
+
+## Published dashboard and weights
+
+The public [PalmGrade AI dashboard](https://yuvanesan04.github.io/PalmGrade-AI/) runs the selected ResNet50 model in the browser. The Streamlit implementation remains available locally or for Streamlit Community Cloud deployment.
+
+Download the trained models from the [v1.0.0 release](https://github.com/Yuvanesan04/PalmGrade-AI/releases/tag/v1.0.0).
+
+- [ResNet50](https://github.com/Yuvanesan04/PalmGrade-AI/releases/download/v1.0.0/palmgrade-resnet50.h5)
+- [MobileNetV2](https://github.com/Yuvanesan04/PalmGrade-AI/releases/download/v1.0.0/palmgrade-mobilenetv2.h5)
+- [EfficientNetB0](https://github.com/Yuvanesan04/PalmGrade-AI/releases/download/v1.0.0/palmgrade-efficientnetb0.h5)
+
+The ResNet50 release file omits optimizer state. The other two files contain the best training checkpoints. The dashboard verifies the ResNet50 artifact against `model_manifest.json`.
+
+To rebuild the report draft, install `reportlab` and run `python scripts/build_report.py`. Review the report and add your name and matric number before submission.
+
+## Recorded training settings
+
+The completed ResNet50 run used TensorFlow input autotuning. MobileNetV2 and EfficientNetB0 used a bounded input thread pool and `TF_CUDNN_USE_AUTOTUNE=0` after a native TensorFlow crash. The batch size, epochs, learning rates and split remained the same. Set `--input-autotune` on `scripts/train.py` to reproduce the ResNet50 input setting. For the other models, set the environment variable before training.
+
+To use downloaded checkpoints locally, place each file at `runs/<model>/best.h5`. Streamlit can also download the selected checkpoint automatically through the checksum-pinned release manifest.

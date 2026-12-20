@@ -12,5 +12,7 @@
   "devices": [
     "PhysicalDevice(name='/physical_device:CPU:0', device_type='CPU')",
     "PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')"
-  ]
+  ],
+  "input_autotune": false,
+  "cudnn_autotune_env": "0"
 }

@@ -46,6 +46,7 @@ def main():
     para("Deep Learning-Based Oil Palm Fruit Ripeness Classification for Automated Harvest Quality Grading", "Heading2")
     gap(8)
     para("IMJ41203 Artificial Intelligence | Assignment 2 | UniMAP")
+    para("Student name: __________________________ &nbsp;&nbsp; Matric number: __________________")
     para("Individual technical report draft. Review the methods, findings and attribution before submission.")
     gap(8)
     head("1. Problem and objectives")
@@ -110,8 +111,11 @@ def main():
     para("The Streamlit dashboard accepts uploads and camera captures, previews the image, and runs the selected model. It displays the predicted class, confidence, inference time and class probabilities. Invalid images and low-confidence predictions receive warnings.")
     para("A browser dashboard also runs the selected model through ONNX Runtime Web. Its input images stay in the browser.")
     deployment=ROOT/"docs"/"deployment_url.txt"
-    if deployment.exists(): para("Dashboard URL: "+escape(deployment.read_text(encoding="utf-8").strip()))
+    if deployment.exists():
+        url=escape(deployment.read_text(encoding="utf-8-sig").strip())
+        para(f'Dashboard: <link href="{url}">{url}</link>')
     else: para("Public deployment URL is pending. Follow the repository deployment instructions.")
+    para('Repository: <link href="https://github.com/Yuvanesan04/PalmGrade-AI">https://github.com/Yuvanesan04/PalmGrade-AI</link>')
     head("7. Conclusion and limitations")
     para(f"The validation-selected model was {escape(selection['selected'])}. The recorded comparison provides evidence for a practical choice under the measured hardware and training budget. Further testing on independently identified bunches and new farms is recommended.")
     para("The inferred groups may miss repeated views. Class frequencies differ, and visual confidence may be poorly calibrated. The dashboard supports human grading and cannot establish internal quality.")
