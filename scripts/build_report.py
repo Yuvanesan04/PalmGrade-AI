@@ -1,6 +1,8 @@
 """Build an evidence-based technical report for student review."""
 import csv
 import json
+from io import BytesIO
+from PIL import Image as PILImage
 from pathlib import Path
 from xml.sax.saxutils import escape
 from reportlab.lib import colors
@@ -38,9 +40,15 @@ def main():
             ("VALIGN",(0,0),(-1,-1),"MIDDLE"),("TOPPADDING",(0,0),(-1,-1),6),("BOTTOMPADDING",(0,0),(-1,-1),6)]))
         story.append(t); gap(3)
     def picture(path, width, height):
-        iw, ih = ImageReader(str(path)).getSize()
+        with PILImage.open(path) as source:
+            image=source.convert("RGB")
+        iw, ih = image.size
         scale=min(width*mm/iw,height*mm/ih)
-        return Image(str(path), width=iw*scale, height=ih*scale)
+        image.thumbnail((max(1,int(iw*scale*180/72)),max(1,int(ih*scale*180/72))), PILImage.Resampling.LANCZOS)
+        buffer=BytesIO()
+        image.save(buffer, format="PNG", optimize=True)
+        buffer.seek(0)
+        return Image(buffer, width=iw*scale, height=ih*scale)
     gap(20)
     para("PalmGrade AI", "TitlePG")
     para("Deep Learning-Based Oil Palm Fruit Ripeness Classification for Automated Harvest Quality Grading", "Heading2")
