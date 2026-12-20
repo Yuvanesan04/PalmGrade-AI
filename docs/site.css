@@ -1,0 +1,19 @@
+:root{font-family:Inter,system-ui,sans-serif;color:#19392a;background:#f4f7f2;line-height:1.5}
+*{box-sizing:border-box}body{margin:0}.wrap{width:min(1080px,92%);margin:auto}
+header{background:linear-gradient(115deg,#103d29,#28744a);color:white;padding:36px 0}
+h1,h2,h3,h4,p{margin:0 0 .65rem}h1{font-size:clamp(2.3rem,6vw,4rem);line-height:1.1;letter-spacing:-.055em}
+header p{color:#d8edda;font-size:1.12rem}.eyebrow{font-size:.72rem;font-weight:750;letter-spacing:.15em;color:#c7e6cc}
+.dark{color:#39744b}.intro{padding:28px 0 12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{background:white;border:1px solid #dbe5d9;border-radius:16px;padding:22px;box-shadow:0 4px 18px #1d43200a}
+h3{font-size:1.2rem}.upload{display:block;border:2px dashed #91b699;border-radius:12px;padding:18px;text-align:center;cursor:pointer;font-weight:650;background:#f5faf4}
+small{display:block;color:#5f7466;font-weight:400}input[type=file]{width:100%;margin:10px 0}
+button{border:1px solid #b1cab4;border-radius:8px;background:#e7f1e5;color:#17472a;padding:9px 13px;cursor:pointer;font-weight:650}
+.actions{display:flex;gap:8px;margin:8px 0}.preview{min-height:210px;display:grid;place-items:center;background:#edf2eb;border-radius:12px;color:#657b69;overflow:hidden}
+img,video{max-width:100%;max-height:360px;object-fit:contain}img[hidden],video[hidden],[hidden]{display:none!important}
+#status{color:#58705f;padding:10px 0}#category{font-size:clamp(1.8rem,4vw,2.7rem);font-weight:750;letter-spacing:-.04em}
+.stats{display:flex;gap:12px;margin:15px 0}.stats div{background:#eef5ec;border-radius:10px;padding:10px 16px;flex:1}
+strong{display:block;font-size:1.3rem}.warning{background:#fff2d2;color:#704d0a;padding:10px;border-radius:8px}
+.barrow{display:grid;grid-template-columns:105px 1fr 49px;gap:8px;align-items:center;font-size:.85rem;margin:8px 0}
+.track{height:9px;background:#e5eee3;border-radius:9px;overflow:hidden}.fill{height:100%;background:#28744a;border-radius:9px}
+.details{margin:18px 0}.details p,footer{color:#52695a}footer{padding:10px 0 24px;font-size:.85rem}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.card{padding:16px}}

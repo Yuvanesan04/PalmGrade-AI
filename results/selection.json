@@ -1,0 +1,365 @@
+{
+  "selected": "resnet50",
+  "rule": "highest validation macro F1, then lowest mean latency",
+  "validation": {
+    "resnet50": {
+      "accuracy": 0.8860759493670886,
+      "macro": {
+        "precision": 0.915336144225677,
+        "recall": 0.8923724041222151,
+        "f1-score": 0.9016182716598944
+      },
+      "weighted": {
+        "precision": 0.891412443112944,
+        "recall": 0.8860759493670886,
+        "f1-score": 0.8860091712106369
+      },
+      "quadratic_weighted_kappa": 0.9048898833773151,
+      "ordinal_mae": 0.15471167369901548,
+      "per_class_report": {
+        "Immature": {
+          "precision": 0.9523809523809523,
+          "recall": 0.8771929824561403,
+          "f1-score": 0.91324200913242,
+          "support": 114.0
+        },
+        "Partially Ripe": {
+          "precision": 0.8917525773195877,
+          "recall": 0.8199052132701422,
+          "f1-score": 0.854320987654321,
+          "support": 211.0
+        },
+        "Fully Ripe": {
+          "precision": 0.8160919540229885,
+          "recall": 0.9508928571428571,
+          "f1-score": 0.8783505154639175,
+          "support": 224.0
+        },
+        "Overripe": {
+          "precision": 0.9325842696629213,
+          "recall": 0.83,
+          "f1-score": 0.8783068783068783,
+          "support": 100.0
+        },
+        "Decayed": {
+          "precision": 0.9838709677419355,
+          "recall": 0.9838709677419355,
+          "f1-score": 0.9838709677419355,
+          "support": 62.0
+        },
+        "accuracy": 0.8860759493670886,
+        "macro avg": {
+          "precision": 0.915336144225677,
+          "recall": 0.8923724041222151,
+          "f1-score": 0.9016182716598944,
+          "support": 711.0
+        },
+        "weighted avg": {
+          "precision": 0.891412443112944,
+          "recall": 0.8860759493670886,
+          "f1-score": 0.8860091712106369,
+          "support": 711.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          100,
+          3,
+          11,
+          0,
+          0
+        ],
+        [
+          3,
+          173,
+          32,
+          3,
+          0
+        ],
+        [
+          0,
+          8,
+          213,
+          3,
+          0
+        ],
+        [
+          1,
+          10,
+          5,
+          83,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          61
+        ]
+      ],
+      "average_precision_per_class": {
+        "Immature": 0.976450596106641,
+        "Partially Ripe": 0.936248550271759,
+        "Fully Ripe": 0.9496304634735334,
+        "Overripe": 0.9237136000118825,
+        "Decayed": 0.9989506103641822
+      },
+      "parameters": 23597957,
+      "saved_bytes": 232355856,
+      "latency": {
+        "mean_ms": 52.840462000058324,
+        "median_ms": 52.26874999971187,
+        "p95_ms": 59.28882000034719,
+        "warmup": 10,
+        "repeats": 50,
+        "batch_size": 1,
+        "scope": "model call and output transfer, excludes image decoding"
+      }
+    },
+    "mobilenetv2": {
+      "accuracy": 0.8171589310829818,
+      "macro": {
+        "precision": 0.8751410640033797,
+        "recall": 0.8307653582051749,
+        "f1-score": 0.8447161584624346
+      },
+      "weighted": {
+        "precision": 0.8379604022549344,
+        "recall": 0.8171589310829818,
+        "f1-score": 0.8164569350249983
+      },
+      "quadratic_weighted_kappa": 0.883110326068748,
+      "ordinal_mae": 0.22081575246132207,
+      "per_class_report": {
+        "Immature": {
+          "precision": 0.968421052631579,
+          "recall": 0.8070175438596491,
+          "f1-score": 0.8803827751196173,
+          "support": 114.0
+        },
+        "Partially Ripe": {
+          "precision": 0.852760736196319,
+          "recall": 0.6587677725118484,
+          "f1-score": 0.7433155080213903,
+          "support": 211.0
+        },
+        "Fully Ripe": {
+          "precision": 0.6996699669966997,
+          "recall": 0.9464285714285714,
+          "f1-score": 0.8045540796963947,
+          "support": 224.0
+        },
+        "Overripe": {
+          "precision": 0.8876404494382022,
+          "recall": 0.79,
+          "f1-score": 0.8359788359788359,
+          "support": 100.0
+        },
+        "Decayed": {
+          "precision": 0.9672131147540983,
+          "recall": 0.9516129032258065,
+          "f1-score": 0.959349593495935,
+          "support": 62.0
+        },
+        "accuracy": 0.8171589310829818,
+        "macro avg": {
+          "precision": 0.8751410640033797,
+          "recall": 0.8307653582051749,
+          "f1-score": 0.8447161584624346,
+          "support": 711.0
+        },
+        "weighted avg": {
+          "precision": 0.8379604022549344,
+          "recall": 0.8171589310829818,
+          "f1-score": 0.8164569350249983,
+          "support": 711.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          92,
+          8,
+          14,
+          0,
+          0
+        ],
+        [
+          3,
+          139,
+          63,
+          6,
+          0
+        ],
+        [
+          0,
+          10,
+          212,
+          2,
+          0
+        ],
+        [
+          0,
+          6,
+          13,
+          79,
+          2
+        ],
+        [
+          0,
+          0,
+          1,
+          2,
+          59
+        ]
+      ],
+      "average_precision_per_class": {
+        "Immature": 0.9469602370207708,
+        "Partially Ripe": 0.8532616253025154,
+        "Fully Ripe": 0.9282803283716953,
+        "Overripe": 0.9335814758892054,
+        "Decayed": 0.9968600125941329
+      },
+      "parameters": 2264389,
+      "saved_bytes": 23700360,
+      "latency": {
+        "mean_ms": 65.95050200005062,
+        "median_ms": 54.25254999954632,
+        "p95_ms": 110.28613000062249,
+        "warmup": 10,
+        "repeats": 50,
+        "batch_size": 1,
+        "scope": "model call and output transfer, excludes image decoding"
+      }
+    },
+    "efficientnetb0": {
+      "accuracy": 0.8284106891701828,
+      "macro": {
+        "precision": 0.8757417053744868,
+        "recall": 0.834630993858289,
+        "f1-score": 0.8485371909378163
+      },
+      "weighted": {
+        "precision": 0.8454351543341588,
+        "recall": 0.8284106891701828,
+        "f1-score": 0.8281802877520084
+      },
+      "quadratic_weighted_kappa": 0.8745761816207949,
+      "ordinal_mae": 0.22081575246132207,
+      "per_class_report": {
+        "Immature": {
+          "precision": 0.9375,
+          "recall": 0.7894736842105263,
+          "f1-score": 0.8571428571428571,
+          "support": 114.0
+        },
+        "Partially Ripe": {
+          "precision": 0.877906976744186,
+          "recall": 0.7156398104265402,
+          "f1-score": 0.7885117493472585,
+          "support": 211.0
+        },
+        "Fully Ripe": {
+          "precision": 0.7210884353741497,
+          "recall": 0.9464285714285714,
+          "f1-score": 0.8185328185328186,
+          "support": 224.0
+        },
+        "Overripe": {
+          "precision": 0.875,
+          "recall": 0.77,
+          "f1-score": 0.8191489361702128,
+          "support": 100.0
+        },
+        "Decayed": {
+          "precision": 0.9672131147540983,
+          "recall": 0.9516129032258065,
+          "f1-score": 0.959349593495935,
+          "support": 62.0
+        },
+        "accuracy": 0.8284106891701828,
+        "macro avg": {
+          "precision": 0.8757417053744868,
+          "recall": 0.834630993858289,
+          "f1-score": 0.8485371909378163,
+          "support": 711.0
+        },
+        "weighted avg": {
+          "precision": 0.8454351543341588,
+          "recall": 0.8284106891701828,
+          "f1-score": 0.8281802877520084,
+          "support": 711.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          90,
+          6,
+          18,
+          0,
+          0
+        ],
+        [
+          5,
+          151,
+          49,
+          6,
+          0
+        ],
+        [
+          1,
+          7,
+          212,
+          2,
+          2
+        ],
+        [
+          0,
+          8,
+          15,
+          77,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          3,
+          59
+        ]
+      ],
+      "average_precision_per_class": {
+        "Immature": 0.9523854616510372,
+        "Partially Ripe": 0.8940039198948889,
+        "Fully Ripe": 0.9327489086010115,
+        "Overripe": 0.9242250815897215,
+        "Decayed": 0.995397366282268
+      },
+      "parameters": 4055976,
+      "saved_bytes": 41190776,
+      "latency": {
+        "mean_ms": 114.61314199990738,
+        "median_ms": 100.54010000021663,
+        "p95_ms": 186.8219049994877,
+        "warmup": 10,
+        "repeats": 50,
+        "batch_size": 1,
+        "scope": "model call and output transfer, excludes image decoding"
+      }
+    }
+  },
+  "tensorflow": "2.10.1",
+  "devices": [
+    "PhysicalDevice(name='/physical_device:CPU:0', device_type='CPU')",
+    "PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')"
+  ],
+  "gpu_details": [
+    {
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "compute_capability": [
+        8,
+        6
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "seed": 42,
+  "image_count": 4728,
+  "group_count": 4207,
+  "largest_group": 6,
+  "group_size_histogram": {
+    "1": 3813,
+    "2": 301,
+    "3": 66,
+    "5": 3,
+    "4": 22,
+    "6": 2
+  },
+  "edge_counts": {
+    "sha256": 1,
+    "dhash": 13,
+    "adjacent_sift_inliers": 521
+  },
+  "adjacent_pairs_screened": 4722,
+  "split_counts": {
+    "train": {
+      "0Immature": 530,
+      "1PartiallyRipe": 983,
+      "2FullyRipe": 1042,
+      "3OverRipe": 465,
+      "4Decayed": 288
+    },
+    "validation": {
+      "0Immature": 114,
+      "1PartiallyRipe": 211,
+      "2FullyRipe": 224,
+      "3OverRipe": 100,
+      "4Decayed": 62
+    },
+    "test": {
+      "0Immature": 114,
+      "1PartiallyRipe": 211,
+      "2FullyRipe": 223,
+      "3OverRipe": 100,
+      "4Decayed": 61
+    }
+  },
+  "mixed_class_groups": 0,
+  "method": "Exact SHA256, dHash <= 5, adjacent SIFT homography >= 15 inliers; connected components; greedy class stratification."
+}

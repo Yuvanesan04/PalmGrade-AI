@@ -1,0 +1,8 @@
+{
+  "stage": "fine",
+  "validation_loss": {
+    "head": 0.5748236179351807,
+    "fine": 0.4673210680484772
+  },
+  "training_seconds": 505.91186039999957
+}

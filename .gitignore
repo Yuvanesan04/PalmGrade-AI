@@ -1,0 +1,17 @@
+Dataset/
+__pycache__/
+*.py[cod]
+.venv/
+.ipynb_checkpoints/
+*.keras
+*.h5
+*.weights.h5
+.env
+.streamlit/secrets.toml
+
+*.h5
+*.keras
+Assignment_2_Deep learning.pdf
+.cache/
+deployment/
+

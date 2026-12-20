@@ -1,0 +1,16 @@
+{
+  "model": "resnet50",
+  "dataset": "Dataset/Images",
+  "manifest": "manifests/split_v1.csv",
+  "out": "runs",
+  "head_epochs": 5,
+  "fine_epochs": 15,
+  "batch_size": 16,
+  "seed": 42,
+  "class_weight": false,
+  "tensorflow": "2.10.1",
+  "devices": [
+    "PhysicalDevice(name='/physical_device:CPU:0', device_type='CPU')",
+    "PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')"
+  ]
+}
