@@ -73,9 +73,30 @@ async function classify(blob){
   }catch(error){status("Classification unavailable. "+error.message);}
   finally{busy=false;}
 }
-el("file").addEventListener("change",e=>{if(e.target.files[0]) classify(e.target.files[0]);});
+function clearSelection(){
+  document.querySelectorAll("[data-src]").forEach(b=>b.setAttribute("aria-pressed","false"));
+}
+document.querySelectorAll("[data-src]").forEach(button=>button.addEventListener("click",async()=>{
+  if(busy) return;
+  clearSelection();button.setAttribute("aria-pressed","true");
+  try{
+    const response=await fetch(button.dataset.src);
+    if(!response.ok) throw Error("Example unavailable.");
+    await classify(await response.blob());
+  }catch(e){el("prediction").hidden=true;status(e.message);}
+}));
+el("clear").addEventListener("click",()=>{
+  if(busy) return;
+  clearSelection();el("file").value="";el("prediction").hidden=true;
+  const preview=el("preview");
+  if(preview.src.startsWith("blob:")) URL.revokeObjectURL(preview.src);
+  preview.removeAttribute("src");preview.hidden=true;el("empty").hidden=false;
+  stopCamera();status("Waiting for an image.");
+});
+el("file").addEventListener("change",e=>{if(e.target.files[0]){clearSelection();classify(e.target.files[0]);}});
 document.querySelectorAll("[data-example]").forEach(button=>button.addEventListener("click",async()=>{
   try{
+    clearSelection();
     const response=await fetch("./examples/"+button.dataset.example+".jpg");
     if(!response.ok) throw Error("Example unavailable.");
     await classify(await response.blob());

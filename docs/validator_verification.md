@@ -10,3 +10,9 @@ Local verification used the actual ONNX Runtime Web pipeline in a browser and th
 - The independent Commons test accepted 2 of 5 valid images. This limitation is shown in both dashboards.
 
 The grade confidence cutoff of 0.60 was already used by the original dashboard as a low-confidence warning. The two-stage dashboard now abstains at that cutoff. The validator threshold was frozen using validation data before held-out evaluation.
+
+## Preserved gallery verification
+
+The original source-labelled gallery and synthetic document were tested through the trained pipeline. In the local browser, four of five fruit crops matched their source labels. The Partially Ripe crop predicted Fully Ripe. The document was rejected.
+
+Streamlit exercised the same six inputs. Immature, Overripe and Decayed matched, Partially Ripe predicted Fully Ripe, and Fully Ripe abstained at the grade-confidence cutoff. The document was rejected. Browser and Streamlit image resizing and runtimes can produce different scores. These demo crops are not independent accuracy evidence.

@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PalmGrade AI</title>
-  <link rel="stylesheet" href="./site.css">
+  <link rel="stylesheet" href="./site.css?v=3">
   <script defer src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.18.0/dist/ort.min.js"></script>
-  <script defer src="./palmgrade.js"></script>
+  <script defer src="./palmgrade.js?v=3"></script>
 </head>
 <body>
   <header><div class="wrap"><span class="eyebrow">AGRICULTURAL QUALITY LAB</span>
@@ -14,13 +14,26 @@
   <main class="wrap">
     <section class="intro"><h2>Grade a fruit bunch</h2>
       <p>Upload a clear image, capture one with your camera or select a fruit example. Images are checked before grading in your browser.</p></section>
+    <section class="card gallery" aria-labelledby="sample-heading">
+      <div class="gallery-head"><div><h3 id="sample-heading">Try a sample image</h3><p class="muted">Select an image to run the two-stage pipeline. Labels identify the source examples.</p></div>
+        <button id="clear" class="secondary" type="button">Clear input</button></div>
+      <div class="samples">
+        <button class="sample" type="button" data-src="./samples/immature.jpg" data-expected="Immature" aria-pressed="false"><img src="./samples/immature.jpg" alt="Immature oil palm fruit bunch"><span>Immature</span></button>
+        <button class="sample" type="button" data-src="./samples/partially-ripe.jpg" data-expected="Partially Ripe" aria-pressed="false"><img src="./samples/partially-ripe.jpg" alt="Partially ripe oil palm fruit bunch"><span>Partially Ripe</span></button>
+        <button class="sample" type="button" data-src="./samples/fully-ripe.jpg" data-expected="Fully Ripe" aria-pressed="false"><img src="./samples/fully-ripe.jpg" alt="Fully ripe oil palm fruit bunch"><span>Fully Ripe</span></button>
+        <button class="sample" type="button" data-src="./samples/overripe.jpg" data-expected="Overripe" aria-pressed="false"><img src="./samples/overripe.jpg" alt="Overripe oil palm fruit bunch"><span>Overripe</span></button>
+        <button class="sample" type="button" data-src="./samples/decayed.jpg" data-expected="Decayed" aria-pressed="false"><img src="./samples/decayed.jpg" alt="Decayed oil palm fruit bunch"><span>Decayed</span></button>
+      </div>
+      <div class="gallery-foot"><small>Image crops from <a href="https://data.mendeley.com/datasets/424y96m6sw/1" target="_blank" rel="noopener noreferrer">Kamal et al. (2024), Mendeley Data v1, CC BY 4.0</a>. Demo examples, not independent test data.</small>
+        <button id="invalid-example" class="secondary" type="button" data-src="./samples/non-fruit.png" data-expected="Non-fruit document" aria-pressed="false">Try a non-fruit image</button></div>
+    </section>
     <div class="grid">
       <section class="card"><h3>1 · Image input</h3>
         <label class="upload" for="file">Choose an image <small>JPEG or PNG · up to 15 MB</small></label>
         <input id="file" type="file" accept="image/jpeg,image/png">
         <div class="actions"><button id="camera">Open camera</button><button id="capture" hidden>Capture</button>
           <button id="stop" hidden>Stop camera</button></div>
-        <div class="examples"><h4>Fruit examples</h4><div class="example-grid"><button data-example="0"><img src="./examples/0.jpg" alt="">Immature</button><button data-example="1"><img src="./examples/1.jpg" alt="">Partially Ripe</button><button data-example="2"><img src="./examples/2.jpg" alt="">Fully Ripe</button><button data-example="3"><img src="./examples/3.jpg" alt="">Overripe</button><button data-example="4"><img src="./examples/4.jpg" alt="">Decayed</button></div><small>Training examples · <a href="./examples/attribution.json">Attribution</a></small></div><video id="video" autoplay playsinline hidden></video>
+        <details class="examples"><summary>Additional training examples</summary><div class="example-grid"><button data-example="0"><img src="./examples/0.jpg" alt="">Immature</button><button data-example="1"><img src="./examples/1.jpg" alt="">Partially Ripe</button><button data-example="2"><img src="./examples/2.jpg" alt="">Fully Ripe</button><button data-example="3"><img src="./examples/3.jpg" alt="">Overripe</button><button data-example="4"><img src="./examples/4.jpg" alt="">Decayed</button></div><small>Training examples · <a href="./examples/attribution.json">Attribution</a></small></details><video id="video" autoplay playsinline hidden></video>
         <div class="preview"><img id="preview" alt="Selected fruit image" hidden><span id="empty">Image preview</span></div>
       </section>
       <section class="card"><h3>2 · Classification</h3>

@@ -43,15 +43,18 @@ with left:
     source=st.radio("Input source",["Upload image","Camera","Examples"],horizontal=True)
     image=None
     if source=="Examples":
-        st.caption("Choose a fruit example")
-        for idx,col in enumerate(st.columns(5)):
+        st.caption("Source-labelled demonstration crops")
+        sample_files=["immature.jpg","partially-ripe.jpg","fully-ripe.jpg","overripe.jpg","decayed.jpg","non-fruit.png"]
+        sample_labels=list(DISPLAY_NAMES)+["Non-fruit document"]
+        for idx,col in enumerate(st.columns(6)):
             with col:
-                st.image(str(ROOT/"docs/examples"/(str(idx)+".jpg")),use_container_width=True)
-                if st.button(DISPLAY_NAMES[idx],key="example_"+str(idx)):
+                with Image.open(ROOT/"docs/samples"/sample_files[idx]) as sample:
+                    st.image(sample.convert("RGB"),use_container_width=True)
+                if st.button(sample_labels[idx],key="example_"+str(idx)):
                     st.session_state["example_index"]=idx
         idx=st.session_state.get("example_index",0)
-        with Image.open(ROOT/"docs/examples"/(str(idx)+".jpg")) as im: image=im.convert("RGB")
-        st.caption("Examples come from the original training split.")
+        with Image.open(ROOT/"docs/samples"/sample_files[idx]) as im: image=im.convert("RGB")
+        st.caption("Demo crops from Kamal et al., CC BY 4.0. Split membership is unverified.")
     else:
         upload=(st.file_uploader("Choose a JPEG or PNG image",type=["jpg","jpeg","png"])
                 if source=="Upload image" else st.camera_input("Capture a fruit image"))
