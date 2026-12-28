@@ -56,6 +56,10 @@ AI assistance supported implementation, auditing, automation and report drafting
 
 A second dashboard in `docs/` runs the selected model locally in the browser using ONNX Runtime Web. GitHub Pages serves the static files. Image data stays in the browser. Camera access requires HTTPS and user permission.
 
+The public dashboard includes five clickable dataset-example crops, labelled with their source labels, and a synthetic non-fruit document. Clicking an example executes the same inference path as an uploaded image. Source attribution and crop details are in `docs/samples/README.md`.
+
+A browser-side heuristic input check rejects very small, nearly monochrome/document-like, largely transparent and nearly uniform images before the five-class model runs. The dashboard withholds a grade when the maximum softmax score is below 0.60. This is not a validated out-of-distribution detector and may accept other unrelated colour photos or reject legitimate photos. The original held-out model metrics are unchanged and do not measure screening performance. Run `node tests/test_web_guard.js` to check the deterministic browser guard logic. The local Streamlit app remains the original five-class inference implementation.
+
 To regenerate the browser artifact after model selection, install `tf2onnx==1.16.1` and `onnxruntime==1.18.1` in a compatible TensorFlow 2.15 environment, then run `python scripts/export_web.py`. The script checks ONNX output against TensorFlow on a validation image. Serve `docs/` with `python -m http.server --directory docs` for local testing. The Streamlit dashboard remains available through `streamlit run app.py`.
 
 ## Published dashboard and weights

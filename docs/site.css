@@ -17,3 +17,23 @@ strong{display:block;font-size:1.3rem}.warning{background:#fff2d2;color:#704d0a;
 .track{height:9px;background:#e5eee3;border-radius:9px;overflow:hidden}.fill{height:100%;background:#28744a;border-radius:9px}
 .details{margin:18px 0}.details p,footer{color:#52695a}footer{padding:10px 0 24px;font-size:.85rem}
 @media(max-width:700px){.grid{grid-template-columns:1fr}.card{padding:16px}}
+
+.gallery{margin:0 0 18px}.gallery-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.gallery-head p{font-size:.88rem;margin-bottom:12px}.muted{color:#52695a;font-size:.85rem}
+.samples{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.sample{display:flex;flex-direction:column;align-items:stretch;gap:7px;padding:6px;background:#f5f9f4;text-align:center;overflow:hidden;border:1px solid #d4e3d2}
+.sample img{width:100%;aspect-ratio:1.35;object-fit:cover;border-radius:5px;max-height:120px}
+.sample span{font-size:.87rem;line-height:1.25;padding:4px 0}
+.sample:hover:not(:disabled),button.secondary:hover:not(:disabled){border-color:#28744a;background:#e5f1e4}
+.sample[aria-pressed="true"],button[aria-pressed="true"]{outline:2px solid #28744a;outline-offset:1px;background:#e3f0e1}
+.gallery-foot{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:12px}
+.gallery-foot small{font-size:.76rem;max-width:72%}.gallery-foot a{color:#236640}
+.secondary{background:#fff;font-size:.8rem;white-space:nowrap}
+button:disabled,input:disabled{opacity:.65;cursor:wait}button:focus-visible,.upload:focus-within{outline:3px solid #28744a;outline-offset:2px}
+.input-label{margin:8px 0 0;overflow-wrap:anywhere}
+.rejection{background:#fff4d8;border:1px solid #ead5a3;border-radius:12px;padding:16px;color:#624909;margin:12px 0}
+.rejection strong{font-size:1.25rem;margin-bottom:8px}.rejection small{color:#705b2d}.rejection p{margin-bottom:8px}
+.sample-comparison{font-size:.85rem;padding:10px;border-radius:8px;background:#e9f3e6;color:#215832}
+.sample-comparison.review{background:#fff2d2;color:#704d0a}
+@media(max-width:700px){.samples{grid-template-columns:repeat(3,minmax(0,1fr))}.gallery-foot{flex-direction:column;align-items:flex-start;gap:10px}.gallery-foot small{max-width:none}.sample img{max-height:110px}.gallery-head{align-items:flex-start}}
+@media(max-width:390px){.samples{grid-template-columns:repeat(2,minmax(0,1fr))}.gallery-head{flex-wrap:wrap}.stats{gap:8px}.stats div{padding:9px}}

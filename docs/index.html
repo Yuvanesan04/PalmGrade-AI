@@ -4,37 +4,60 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PalmGrade AI</title>
-  <link rel="stylesheet" href="./site.css">
+  <link rel="stylesheet" href="./site.css?v=2">
   <script defer src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.18.0/dist/ort.min.js"></script>
-  <script defer src="./palmgrade.js"></script>
+  <script defer src="./input-guard.js?v=2"></script>
+  <script defer src="./palmgrade.js?v=2"></script>
 </head>
 <body>
   <header><div class="wrap"><span class="eyebrow">AGRICULTURAL QUALITY LAB</span>
     <h1>PalmGrade AI</h1><p>Oil palm fruit ripeness classification</p></div></header>
   <main class="wrap">
     <section class="intro"><h2>Grade a fruit bunch</h2>
-      <p>Upload a clear image or capture one with your camera. Classification runs in your browser.</p></section>
+      <p>Try a sample, upload a clear colour photograph of an oil palm fruit bunch, or use your camera. Classification runs in your browser.</p></section>
+    <section class="card gallery" aria-labelledby="sample-heading">
+      <div class="gallery-head"><div><h3 id="sample-heading">Try a sample image</h3><p class="muted">Select any image to run actual model inference. The labels below are the dataset labels.</p></div>
+        <button id="clear" class="secondary" type="button">Clear input</button></div>
+      <div class="samples">
+        <button class="sample" type="button" data-src="./samples/immature.jpg" data-expected="Immature" aria-pressed="false"><img src="./samples/immature.jpg" alt="Immature oil palm fruit bunch"><span>Immature</span></button>
+        <button class="sample" type="button" data-src="./samples/partially-ripe.jpg" data-expected="Partially Ripe" aria-pressed="false"><img src="./samples/partially-ripe.jpg" alt="Partially ripe oil palm fruit bunch"><span>Partially Ripe</span></button>
+        <button class="sample" type="button" data-src="./samples/fully-ripe.jpg" data-expected="Fully Ripe" aria-pressed="false"><img src="./samples/fully-ripe.jpg" alt="Fully ripe oil palm fruit bunch"><span>Fully Ripe</span></button>
+        <button class="sample" type="button" data-src="./samples/overripe.jpg" data-expected="Overripe" aria-pressed="false"><img src="./samples/overripe.jpg" alt="Overripe oil palm fruit bunch"><span>Overripe</span></button>
+        <button class="sample" type="button" data-src="./samples/decayed.jpg" data-expected="Decayed" aria-pressed="false"><img src="./samples/decayed.jpg" alt="Decayed oil palm fruit bunch"><span>Decayed</span></button>
+      </div>
+      <div class="gallery-foot"><small>Image crops from <a href="https://data.mendeley.com/datasets/424y96m6sw/1" target="_blank" rel="noopener noreferrer">Kamal et al. (2024), Mendeley Data v1, CC BY 4.0</a>. Demo examples, not independent test data.</small>
+        <button id="invalid-example" class="secondary" type="button" data-src="./samples/non-fruit.png" data-expected="Non-fruit document" aria-pressed="false">Try a non-fruit image</button></div>
+    </section>
     <div class="grid">
       <section class="card"><h3>1 · Image input</h3>
-        <label class="upload" for="file">Choose an image <small>JPEG or PNG · up to 15 MB</small></label>
+        <label class="upload" for="file">Choose an image <small>Colour JPEG or PNG · up to 15 MB</small></label>
         <input id="file" type="file" accept="image/jpeg,image/png">
-        <div class="actions"><button id="camera">Open camera</button><button id="capture" hidden>Capture</button>
-          <button id="stop" hidden>Stop camera</button></div>
+        <div class="actions"><button id="camera" type="button">Open camera</button><button id="capture" hidden type="button">Capture</button>
+          <button id="stop" hidden type="button">Stop camera</button></div>
         <video id="video" autoplay playsinline hidden></video>
-        <div class="preview"><img id="preview" alt="Selected fruit image" hidden><span id="empty">Image preview</span></div>
+        <div class="preview"><img id="preview" alt="Selected input image" hidden><span id="empty">Image preview</span></div>
+        <p id="input-label" class="muted input-label" hidden></p>
+        <p class="muted input-label">Only use photographs of oil palm fruit bunches. Basic screening cannot identify every unrelated photograph.</p>
       </section>
       <section class="card"><h3>2 · Classification</h3>
         <div id="status" role="status" aria-live="polite">Waiting for an image.</div>
-        <div id="prediction" hidden><div class="eyebrow dark">PREDICTED RIPENESS</div>
-          <div id="category"></div><div class="stats"><div><small>Confidence</small><strong id="confidence"></strong></div>
+        <div id="rejection" class="rejection" hidden role="alert">
+          <strong id="reject-title">Image not suitable for grading</strong>
+          <p id="reject-reason"></p><small id="reject-detail"></small>
+        </div>
+        <div id="prediction" hidden><div id="result-label" class="eyebrow dark">PREDICTED RIPENESS</div>
+          <div id="category"></div><div class="stats"><div><small id="score-label">Confidence</small><strong id="confidence"></strong></div>
           <div><small>Inference time</small><strong id="latency"></strong></div></div>
-          <p id="warning" class="warning" hidden>Low confidence. Review the image and seek human grading.</p>
-          <h4>Class probabilities</h4><div id="bars"></div>
+          <p id="warning" class="warning" hidden>Low confidence. No reliable grade is issued. Review the image or ask a human grader.</p>
+          <p id="comparison" class="sample-comparison" hidden></p>
+          <h4 id="prob-heading">Class probabilities</h4><div id="bars"></div>
         </div>
       </section>
     </div>
     <section class="card details"><h3>Model information</h3><p id="model">Loading model information…</p>
+      <p>Basic checks reject unsuitable monochrome/document-like, transparent, tiny or nearly uniform images before inference. A score below 60% triggers abstention. These checks are heuristic, not a trained non-fruit detector; some unrelated colour photos can still pass, and some real fruit photos may be rejected.</p>
       <p>Confidence is a model score and may be poorly calibrated. Lighting, background and unseen farms can affect results. Verify uncertain grades with a human. A photograph cannot establish internal fruit quality.</p>
+      <p class="muted">Recorded test metrics describe the original five-class classifier on its held-out dataset, not the new input-screening rules.</p>
     </section>
   </main>
   <footer class="wrap">PalmGrade AI · UniMAP IMJ41203 · Decision-support prototype</footer>
