@@ -16,3 +16,18 @@ The grade confidence cutoff of 0.60 was already used by the original dashboard a
 The original source-labelled gallery and synthetic document were tested through the trained pipeline. In the local browser, four of five fruit crops matched their source labels. The Partially Ripe crop predicted Fully Ripe. The document was rejected.
 
 Streamlit exercised the same six inputs. Immature, Overripe and Decayed matched, Partially Ripe predicted Fully Ripe, and Fully Ripe abstained at the grade-confidence cutoff. The document was rejected. Browser and Streamlit image resizing and runtimes can produce different scores. These demo crops are not independent accuracy evidence.
+
+## Published browser verification
+
+GitHub Pages built commit `ecb70fb6236404fe5c5c1c3f4753413b63865d03`. Live inference was confirmed at [PalmGrade AI](https://yuvanesan04.github.io/PalmGrade-AI/).
+
+| Source example | Live output | Displayed score |
+|---|---|---:|
+| Immature | Immature | 89.2% |
+| Partially Ripe | Fully Ripe | 100.0% |
+| Fully Ripe | Fully Ripe | 75.0% |
+| Overripe | Overripe | 99.8% |
+| Decayed | Decayed | 100.0% |
+| Synthetic document | Rejected | No grade |
+
+These are demonstration results. Scores rounded to 100.0% do not imply certainty. The initial model download took longer than subsequent inference calls. Camera capture requires a physical device and permission and was not verified.
