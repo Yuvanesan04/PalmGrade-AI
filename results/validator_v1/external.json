@@ -1,0 +1,72 @@
+{
+  "source": "Wikimedia Commons, manually reviewed test-only images",
+  "threshold": 0.7198587656021118,
+  "binary": {
+    "n": 6,
+    "accuracy": 0.5,
+    "precision": 1.0,
+    "recall": 0.4,
+    "f1": 0.5714285714285714,
+    "confusion_matrix_labels": [
+      0,
+      1
+    ],
+    "confusion_matrix": [
+      [
+        1,
+        0
+      ],
+      [
+        3,
+        2
+      ]
+    ],
+    "false_acceptance_rate": 0.0,
+    "false_rejection_rate": 0.6
+  },
+  "records": [
+    {
+      "path": "validator_data/commons/18662419.jpg",
+      "label": 0,
+      "score": 9.096517715079244e-06,
+      "accepted": false,
+      "grade": null
+    },
+    {
+      "path": "validator_data/commons/23700917.jpg",
+      "label": 1,
+      "score": 0.9999204874038696,
+      "accepted": true,
+      "grade": 3
+    },
+    {
+      "path": "validator_data/commons/36886223.jpg",
+      "label": 1,
+      "score": 0.0726470798254013,
+      "accepted": false,
+      "grade": null
+    },
+    {
+      "path": "validator_data/commons/37003523.jpg",
+      "label": 1,
+      "score": 0.13304351270198822,
+      "accepted": false,
+      "grade": null
+    },
+    {
+      "path": "validator_data/commons/48045694.jpg",
+      "label": 1,
+      "score": 0.8483738899230957,
+      "accepted": true,
+      "grade": 2
+    },
+    {
+      "path": "validator_data/commons/67276395.jpg",
+      "label": 1,
+      "score": 0.0005195781122893095,
+      "accepted": false,
+      "grade": null
+    }
+  ],
+  "limitation": "Small convenience sample, several related photographers. No verified ripeness labels, so grade accuracy is unavailable."
+}

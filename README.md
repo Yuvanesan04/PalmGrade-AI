@@ -1,5 +1,7 @@
 # PalmGrade AI
 
+The current dashboards use a MobileNetV2 validator before the original ResNet50 grader. Rejected or uncertain images receive no grade. See [two-stage methodology and reproduction](docs/validator.md) and [measured results](docs/validator_report.md). The original 88.43% accuracy refers to the single-stage ResNet50 test result.
+
 PalmGrade AI classifies oil palm fruit bunch images into Immature, Partially Ripe, Fully Ripe, Overripe and Decayed. It is an agricultural grading decision-support prototype for IMJ41203 Artificial Intelligence.
 
 ## Project
@@ -60,7 +62,7 @@ To regenerate the browser artifact after model selection, install `tf2onnx==1.16
 
 ## Published dashboard and weights
 
-The public [PalmGrade AI dashboard](https://yuvanesan04.github.io/PalmGrade-AI/) runs the selected ResNet50 model in the browser. The Streamlit implementation remains available locally or for Streamlit Community Cloud deployment.
+The public [PalmGrade AI dashboard](https://yuvanesan04.github.io/PalmGrade-AI/) runs the validator and selected ResNet50 model in the browser. The Streamlit implementation remains available locally or for Streamlit Community Cloud deployment.
 
 Download the trained models from the [v1.0.0 release](https://github.com/Yuvanesan04/PalmGrade-AI/releases/tag/v1.0.0).
 
@@ -77,3 +79,12 @@ To rebuild the report draft, install `reportlab` and run `python scripts/build_r
 The completed ResNet50 run used TensorFlow input autotuning. MobileNetV2 and EfficientNetB0 used a bounded input thread pool and `TF_CUDNN_USE_AUTOTUNE=0` after a native TensorFlow crash. The batch size, epochs, learning rates and split remained the same. Set `--input-autotune` on `scripts/train.py` to reproduce the ResNet50 input setting. For the other models, set the environment variable before training.
 
 To use downloaded checkpoints locally, place each file at `runs/<model>/best.h5`. Streamlit can also download the selected checkpoint automatically through the checksum-pinned release manifest.
+
+
+## Validator model download
+
+The two-stage dashboard requires the [MobileNetV2 validator](https://github.com/Yuvanesan04/PalmGrade-AI/releases/download/v1.1.0/palmgrade-validator-mobilenetv2.h5) from the v1.1.0 release. Streamlit downloads and verifies it using `validator_manifest.json`. For offline use, place it at `runs/validator_v1/best.h5` or set `PALMGRADE_VALIDATOR_PATH` to the file. A checksum mismatch prevents grading.
+
+The browser uses the checked-in `docs/validator.onnx` and `docs/validator.json`. The original v1.0.0 weights remain available above. The independent Commons challenge accepted only 2 of 5 valid bunch images. This prototype needs broader independent data before operational use.
+
+The grader also abstains when its maximum class score is below the pre-existing 0.60 low-confidence cutoff. The two-stage evaluation includes these abstentions.

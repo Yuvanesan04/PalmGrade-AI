@@ -1,0 +1,11 @@
+{
+  "threshold": 0.7198587656021118,
+  "validator_sha256": "0b0e38fd9fb6f1279e853d2e3b9ff34fda24edb6e26c25c2e4f3c6b923448c09",
+  "keras_sha256": "7d45382c2dcb4ac831131ec489cfb05751acd0fd48d699191b1b14c9720ddbd8",
+  "validation_parity": {
+    "samples": 96,
+    "max_absolute_error": 5.7220458984375e-06,
+    "mean_absolute_error": 7.478503331595874e-08,
+    "decision_agreement": 1.0
+  }
+}

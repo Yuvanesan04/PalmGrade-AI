@@ -1,0 +1,216 @@
+{
+  "threshold": 0.7198587656021118,
+  "validator_sha256": "7d45382c2dcb4ac831131ec489cfb05751acd0fd48d699191b1b14c9720ddbd8",
+  "binary": {
+    "n": 1089,
+    "accuracy": 0.9990817263544536,
+    "precision": 0.9985915492957746,
+    "recall": 1.0,
+    "f1": 0.9992952783650458,
+    "confusion_matrix_labels": [
+      0,
+      1
+    ],
+    "confusion_matrix": [
+      [
+        379,
+        1
+      ],
+      [
+        0,
+        709
+      ]
+    ],
+    "false_acceptance_rate": 0.002631578947368421,
+    "false_rejection_rate": 0.0
+  },
+  "grade_min_confidence": 0.6,
+  "end_to_end": {
+    "n": 1089,
+    "accuracy": 0.9118457300275482,
+    "labels": [
+      "Immature",
+      "Partially Ripe",
+      "Fully Ripe",
+      "Overripe",
+      "Decayed",
+      "Rejected / invalid"
+    ],
+    "confusion_matrix": [
+      [
+        98,
+        3,
+        7,
+        0,
+        0,
+        6
+      ],
+      [
+        1,
+        165,
+        26,
+        5,
+        0,
+        14
+      ],
+      [
+        0,
+        10,
+        206,
+        4,
+        0,
+        3
+      ],
+      [
+        0,
+        6,
+        1,
+        88,
+        1,
+        4
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        57,
+        3
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        379
+      ]
+    ],
+    "report": {
+      "Immature": {
+        "precision": 0.98,
+        "recall": 0.8596491228070176,
+        "f1-score": 0.9158878504672897,
+        "support": 114.0
+      },
+      "Partially Ripe": {
+        "precision": 0.8967391304347826,
+        "recall": 0.7819905213270142,
+        "f1-score": 0.8354430379746836,
+        "support": 211.0
+      },
+      "Fully Ripe": {
+        "precision": 0.8583333333333333,
+        "recall": 0.9237668161434978,
+        "f1-score": 0.8898488120950324,
+        "support": 223.0
+      },
+      "Overripe": {
+        "precision": 0.8979591836734694,
+        "recall": 0.88,
+        "f1-score": 0.8888888888888888,
+        "support": 100.0
+      },
+      "Decayed": {
+        "precision": 0.9827586206896551,
+        "recall": 0.9344262295081968,
+        "f1-score": 0.957983193277311,
+        "support": 61.0
+      },
+      "Rejected / invalid": {
+        "precision": 0.9266503667481663,
+        "recall": 0.9973684210526316,
+        "f1-score": 0.9607097591888466,
+        "support": 380.0
+      },
+      "accuracy": 0.9118457300275482,
+      "macro avg": {
+        "precision": 0.9237401058132345,
+        "recall": 0.8962001851397262,
+        "f1-score": 0.9081269236486752,
+        "support": 1089.0
+      },
+      "weighted avg": {
+        "precision": 0.9129583319088995,
+        "recall": 0.9118457300275482,
+        "f1-score": 0.9104881113257007,
+        "support": 1089.0
+      }
+    },
+    "valid_fruit_accuracy_including_rejections": 0.8660084626234132
+  },
+  "categories": {
+    "animals": {
+      "n": 55,
+      "accepted": 0,
+      "acceptance_rate": 0.0
+    },
+    "artwork": {
+      "n": 38,
+      "accepted": 0,
+      "acceptance_rate": 0.0
+    },
+    "buildings": {
+      "n": 55,
+      "accepted": 0,
+      "acceptance_rate": 0.0
+    },
+    "documents": {
+      "n": 32,
+      "accepted": 0,
+      "acceptance_rate": 0.0
+    },
+    "oil_palm": {
+      "n": 709,
+      "accepted": 709,
+      "acceptance_rate": 1.0,
+      "grade_correct": 614
+    },
+    "other_fruit": {
+      "n": 55,
+      "accepted": 1,
+      "acceptance_rate": 0.01818181818181818
+    },
+    "people": {
+      "n": 55,
+      "accepted": 0,
+      "acceptance_rate": 0.0
+    },
+    "similar_fruit": {
+      "n": 35,
+      "accepted": 0,
+      "acceptance_rate": 0.0
+    },
+    "vehicles": {
+      "n": 55,
+      "accepted": 0,
+      "acceptance_rate": 0.0
+    },
+    "Immature": {
+      "n": 114,
+      "rejected": 6,
+      "correct": 98
+    },
+    "Partially Ripe": {
+      "n": 211,
+      "rejected": 14,
+      "correct": 165
+    },
+    "Fully Ripe": {
+      "n": 223,
+      "rejected": 3,
+      "correct": 206
+    },
+    "Overripe": {
+      "n": 100,
+      "rejected": 4,
+      "correct": 88
+    },
+    "Decayed": {
+      "n": 61,
+      "rejected": 3,
+      "correct": 57
+    }
+  },
+  "note": "Invalid examples are Open Images validation images grouped by author; valid examples are the original fixed palm test split. The original 88.43% is a separate single-stage result."
+}

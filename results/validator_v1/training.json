@@ -1,0 +1,21 @@
+{
+  "selected_stage": "fine",
+  "validation_loss": {
+    "head": 0.008386344648897648,
+    "fine": 0.0010500428033992648
+  },
+  "seed": 42,
+  "batch": 24,
+  "head_epochs": 5,
+  "fine_epochs": 12,
+  "class_weights": {
+    "0": 1.5308219178082192,
+    "1": 0.7425249169435216
+  },
+  "tensorflow": "2.10.1",
+  "gpu": [
+    "NVIDIA GeForce RTX 3050 Laptop GPU"
+  ],
+  "seconds": 257.8693573474884,
+  "checkpoint_selection": "minimum unweighted validation loss"
+}

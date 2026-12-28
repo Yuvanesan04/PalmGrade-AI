@@ -1,0 +1,10 @@
+{
+  "threshold": 0.7198587656021118,
+  "max_validation_far": 0.05,
+  "validation_far": 0.0,
+  "validation_valid_recall": 1.0,
+  "validation_count": 1077,
+  "model_sha256": "7d45382c2dcb4ac831131ec489cfb05751acd0fd48d699191b1b14c9720ddbd8",
+  "selection": "maximise valid recall subject to empirical validation FAR limit; ties prefer lower FAR then lower midpoint threshold",
+  "accept_rule": "valid_probability >= threshold"
+}

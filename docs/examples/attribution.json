@@ -1,0 +1,47 @@
+[
+  {
+    "file": "0.jpg",
+    "original": "0Immature/Immature741.jpg",
+    "split": "train",
+    "source": "https://data.mendeley.com/datasets/424y96m6sw/1",
+    "author": "Kamal et al.",
+    "license": "CC BY 4.0",
+    "changes": "JPEG re-encoding"
+  },
+  {
+    "file": "1.jpg",
+    "original": "1PartiallyRipe/PartiallyRipe1209.jpg",
+    "split": "train",
+    "source": "https://data.mendeley.com/datasets/424y96m6sw/1",
+    "author": "Kamal et al.",
+    "license": "CC BY 4.0",
+    "changes": "JPEG re-encoding"
+  },
+  {
+    "file": "2.jpg",
+    "original": "2FullyRipe/FullyRipe634.jpg",
+    "split": "train",
+    "source": "https://data.mendeley.com/datasets/424y96m6sw/1",
+    "author": "Kamal et al.",
+    "license": "CC BY 4.0",
+    "changes": "JPEG re-encoding"
+  },
+  {
+    "file": "3.jpg",
+    "original": "3OverRipe/OverRipe199.jpg",
+    "split": "train",
+    "source": "https://data.mendeley.com/datasets/424y96m6sw/1",
+    "author": "Kamal et al.",
+    "license": "CC BY 4.0",
+    "changes": "JPEG re-encoding"
+  },
+  {
+    "file": "4.jpg",
+    "original": "4Decayed/Decayed121.jpg",
+    "split": "train",
+    "source": "https://data.mendeley.com/datasets/424y96m6sw/1",
+    "author": "Kamal et al.",
+    "license": "CC BY 4.0",
+    "changes": "JPEG re-encoding"
+  }
+]

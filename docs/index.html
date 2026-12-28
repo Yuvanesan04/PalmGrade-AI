@@ -13,14 +13,14 @@
     <h1>PalmGrade AI</h1><p>Oil palm fruit ripeness classification</p></div></header>
   <main class="wrap">
     <section class="intro"><h2>Grade a fruit bunch</h2>
-      <p>Upload a clear image or capture one with your camera. Classification runs in your browser.</p></section>
+      <p>Upload a clear image, capture one with your camera or select a fruit example. Images are checked before grading in your browser.</p></section>
     <div class="grid">
       <section class="card"><h3>1 · Image input</h3>
         <label class="upload" for="file">Choose an image <small>JPEG or PNG · up to 15 MB</small></label>
         <input id="file" type="file" accept="image/jpeg,image/png">
         <div class="actions"><button id="camera">Open camera</button><button id="capture" hidden>Capture</button>
           <button id="stop" hidden>Stop camera</button></div>
-        <video id="video" autoplay playsinline hidden></video>
+        <div class="examples"><h4>Fruit examples</h4><div class="example-grid"><button data-example="0"><img src="./examples/0.jpg" alt="">Immature</button><button data-example="1"><img src="./examples/1.jpg" alt="">Partially Ripe</button><button data-example="2"><img src="./examples/2.jpg" alt="">Fully Ripe</button><button data-example="3"><img src="./examples/3.jpg" alt="">Overripe</button><button data-example="4"><img src="./examples/4.jpg" alt="">Decayed</button></div><small>Training examples · <a href="./examples/attribution.json">Attribution</a></small></div><video id="video" autoplay playsinline hidden></video>
         <div class="preview"><img id="preview" alt="Selected fruit image" hidden><span id="empty">Image preview</span></div>
       </section>
       <section class="card"><h3>2 · Classification</h3>
@@ -34,7 +34,7 @@
       </section>
     </div>
     <section class="card details"><h3>Model information</h3><p id="model">Loading model information…</p>
-      <p>Confidence is a model score and may be poorly calibrated. Lighting, background and unseen farms can affect results. Verify uncertain grades with a human. A photograph cannot establish internal fruit quality.</p>
+      <p class="warning">Independent challenge warning · Only 2 of 5 valid Commons bunch images passed validation. This prototype can reject genuine bunches.</p><p id="pipeline">Loading two-stage results…</p><p>Confidence is a model score and may be poorly calibrated. Lighting, background and unseen farms can affect results. Verify uncertain grades with a human. A photograph cannot establish internal fruit quality.</p>
     </section>
   </main>
   <footer class="wrap">PalmGrade AI · UniMAP IMJ41203 · Decision-support prototype</footer>

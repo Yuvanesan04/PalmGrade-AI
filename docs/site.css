@@ -17,3 +17,5 @@ strong{display:block;font-size:1.3rem}.warning{background:#fff2d2;color:#704d0a;
 .track{height:9px;background:#e5eee3;border-radius:9px;overflow:hidden}.fill{height:100%;background:#28744a;border-radius:9px}
 .details{margin:18px 0}.details p,footer{color:#52695a}footer{padding:10px 0 24px;font-size:.85rem}
 @media(max-width:700px){.grid{grid-template-columns:1fr}.card{padding:16px}}
+
+.examples{margin:14px 0}.example-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.example-grid button{padding:4px;font-size:.68rem;overflow:hidden}.example-grid img{width:100%;aspect-ratio:1;object-fit:cover;display:block;border-radius:4px}.examples small{margin-top:5px}

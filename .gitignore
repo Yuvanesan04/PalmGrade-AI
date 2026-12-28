@@ -15,3 +15,8 @@ Assignment_2_Deep learning.pdf
 .cache/
 deployment/
 
+
+validator_data/
+
+
+runs/validator_v1/
