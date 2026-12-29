@@ -6,7 +6,7 @@
   <title>PalmGrade AI</title>
   <link rel="stylesheet" href="./site.css?v=3">
   <script defer src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.18.0/dist/ort.min.js"></script>
-  <script defer src="./palmgrade.js?v=3"></script>
+  <script defer src="./palmgrade.js?v=4"></script>
 </head>
 <body>
   <header><div class="wrap"><span class="eyebrow">AGRICULTURAL QUALITY LAB</span>
@@ -46,10 +46,7 @@
         </div>
       </section>
     </div>
-    <section class="card details"><h3>Model information</h3><p id="model">Loading model information…</p>
-      <p class="warning">Independent challenge warning · Only 2 of 5 valid Commons bunch images passed validation. This prototype can reject genuine bunches.</p><p id="pipeline">Loading two-stage results…</p><p>Confidence is a model score and may be poorly calibrated. Lighting, background and unseen farms can affect results. Verify uncertain grades with a human. A photograph cannot establish internal fruit quality.</p>
-    </section>
   </main>
-  <footer class="wrap">PalmGrade AI · UniMAP IMJ41203 · Decision-support prototype</footer>
+  <footer class="wrap">Visual grading estimates can be incorrect or unavailable; review uncertain results manually. <a href="https://github.com/Yuvanesan04/PalmGrade-AI/blob/main/docs/validator_report.md" target="_blank" rel="noopener noreferrer">Technical evaluation and limitations</a>.</footer>
 </body>
 </html>
