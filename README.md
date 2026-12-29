@@ -12,7 +12,7 @@ PalmGrade AI classifies oil palm fruit bunch images into Immature, Partially Rip
 - `results/` contains validation selection, test metrics, predictions and figures.
 - `PalmGrade_Training_Colab.ipynb` runs the experiment with a GPU and saves outputs to Drive.
 - `app.py` is the Streamlit dashboard.
-- `docs/` contains the technical report draft and preparation notes.
+- `docs/` contains the public browser dashboard, methodology and technical evaluation. The individual assessment report is supplied separately in PDF format; the generated historical report is not the submission version.
 
 ## Dataset
 
@@ -27,8 +27,7 @@ Use Python 3.10 or 3.11 in a virtual environment.
 ```bash
 python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
-python scripts/run_experiment.py
-python scripts/report.py
+python scripts/run_experiment.py --runs runs/reproduction --results results/reproduction
 streamlit run app.py
 ```
 
@@ -36,7 +35,7 @@ The experiment uses five head epochs and up to fifteen fine-tuning epochs per ba
 
 The input pipeline emits RGB float32 values in [0, 255]. ResNet50 and MobileNetV2 apply their respective preprocessing inside the model. EfficientNetB0 includes its own rescaling. Training augmentation uses modest geometric changes. No colour augmentation is applied.
 
-Use a new output directory for a new experiment. Preserve the recorded test results and avoid tuning against the test set. The supplied `runs/` weights are distributed separately from Git.
+Use fresh run and result directories for each repeat experiment. Preserve the recorded test results and avoid tuning against the test set. The supplied `runs/` weights are distributed separately from Git.
 
 ## Dashboard
 
@@ -66,7 +65,7 @@ To regenerate the browser artifact after model selection, install `tf2onnx==1.16
 
 ## Published dashboard and weights
 
-The public [PalmGrade AI dashboard](https://yuvanesan04.github.io/PalmGrade-AI/) runs the validator and selected ResNet50 model in the browser. The Streamlit implementation remains available locally or for Streamlit Community Cloud deployment.
+The public [PalmGrade AI dashboard](https://yuvanesan04.github.io/PalmGrade-AI/) runs the validator and selected ResNet50 model in the browser. Its concise footer links to the complete [technical evaluation and limitations](docs/validator_report.md). The Streamlit implementation remains available locally or for Streamlit Community Cloud deployment.
 
 Download the trained models from the [v1.0.0 release](https://github.com/Yuvanesan04/PalmGrade-AI/releases/tag/v1.0.0).
 
@@ -76,11 +75,13 @@ Download the trained models from the [v1.0.0 release](https://github.com/Yuvanes
 
 The ResNet50 release file omits optimizer state. The other two files contain the best training checkpoints. The dashboard verifies the ResNet50 artifact against `model_manifest.json`.
 
-To rebuild the report draft, install `reportlab` and run `python scripts/build_report.py`. Review the report and add your name and matric number before submission.
+The historical generated report is archived for project provenance. The individual technical report is submitted separately and is not required to run the code.
 
-## Recorded training settings
+## Recorded training settings and environment
 
-The completed ResNet50 run used TensorFlow input autotuning. MobileNetV2 and EfficientNetB0 used a bounded input thread pool and `TF_CUDNN_USE_AUTOTUNE=0` after a native TensorFlow crash. The batch size, epochs, learning rates and split remained the same. Set `--input-autotune` on `scripts/train.py` to reproduce the ResNet50 input setting. For the other models, set the environment variable before training.
+The historical experiments used TensorFlow 2.10.1 with Python 3.10 and native Windows NVIDIA GPU support (CUDA 11.2/cuDNN 8.1). The current `requirements.txt` pins TensorFlow 2.15.1 for a compatible runtime, including deployment/export; this is not the exact recorded native GPU training environment. For historical reproduction, use a separate Python 3.10 environment with compatible dependencies and record device/version information. Consult `docs/validator.md` for the native GPU and separate export environments.
+
+The completed ResNet50 run used TensorFlow input autotuning. MobileNetV2 and EfficientNetB0 used a bounded input thread pool and `TF_CUDNN_USE_AUTOTUNE=0` after a native TensorFlow crash. The batch size, epochs, learning rates and split remained the same. Set `--input-autotune` on `scripts/train.py` to reproduce the ResNet50 input setting. For the other models, set `TF_CUDNN_USE_AUTOTUNE=0` before training. The precise per-model options are recorded under `runs/<model>/config.json`; pass a fresh `--out` directory to preserve the original experiments.
 
 To use downloaded checkpoints locally, place each file at `runs/<model>/best.h5`. Streamlit can also download the selected checkpoint automatically through the checksum-pinned release manifest.
 
