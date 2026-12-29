@@ -119,9 +119,6 @@ el("capture").addEventListener("click",()=>{
   canvas.getContext("2d").drawImage(video,0,0);canvas.toBlob(blob=>{stopCamera();if(blob) classify(blob);},"image/jpeg",.92);
 });
 el("stop").addEventListener("click",stopCamera);
-fetch("./metrics.json").then(r=>{if(!r.ok) throw Error();return r.json();}).then(m=>{
-  el("model").textContent=m.model+" · Original single-stage test accuracy "+(100*m.accuracy).toFixed(2)+"% · Browser inference uses ONNX Runtime Web.";
-}).catch(()=>{el("model").textContent="Evaluation information unavailable.";});
-fetch("./pipeline_metrics.json").then(r=>{if(!r.ok) throw Error();return r.json();}).then(m=>{
-  el("pipeline").textContent="Two-stage held-out accuracy "+(100*m.end_to_end.accuracy).toFixed(2)+"% · Valid fruit accuracy including rejections "+(100*m.end_to_end.valid_fruit_accuracy_including_rejections).toFixed(2)+"%.";
-}).catch(()=>{el("pipeline").textContent="Two-stage evaluation unavailable.";});
+// Compatibility for cached older pages: the current dashboard links to the full evaluation.
+if(el("model")) el("model").textContent="See the technical evaluation in the project repository.";
+if(el("pipeline")) el("pipeline").textContent="";
