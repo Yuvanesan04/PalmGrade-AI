@@ -1,24 +1,38 @@
 # PalmGrade AI
 
-The current dashboards use a MobileNetV2 validator before the original ResNet50 grader. Rejected or uncertain images receive no grade. See [two-stage methodology and reproduction](docs/validator.md) and [measured results](docs/validator_report.md). The original 88.43% accuracy refers to the single-stage ResNet50 test result.
+PalmGrade AI is an agricultural decision-support prototype for classifying oil palm fresh fruit bunches into Immature, Partially Ripe, Fully Ripe, Overripe and Decayed.
 
-PalmGrade AI classifies oil palm fruit bunch images into Immature, Partially Ripe, Fully Ripe, Overripe and Decayed. It is an agricultural grading decision-support prototype for IMJ41203 Artificial Intelligence.
+**[Open the live dashboard](https://yuvanesan04.github.io/PalmGrade-AI/)** · [Benchmark and independent-image report](results/inference_study_v1/REPORT.md) · [Two-stage evaluation](docs/validator_report.md)
 
-## Project
+## Dashboard
 
-- `src/palmgrade/` contains input pipelines, transfer learning models and artifact loading.
-- `scripts/` contains split preparation, training, evaluation, export and report tools.
-- `manifests/` records the versioned data split and similarity evidence.
-- `results/` contains validation selection, test metrics, predictions and figures.
-- `PalmGrade_Training_Colab.ipynb` runs the experiment with a GPU and saves outputs to Drive.
-- `app.py` is the Streamlit dashboard.
-- `docs/` contains the technical report draft and preparation notes.
+The GitHub Pages dashboard uses ONNX Runtime Web to run a MobileNetV2 input validator followed by the ResNet50 ripeness grader. Upload a JPEG or PNG, capture an image with the camera, or select one of five gallery examples. Each input follows the same inference path. Rejected inputs and grades below the frozen 0.60 confidence cutoff receive no grade. The validator threshold is 0.7198587656021118.
 
-## Dataset
+The dark-green interface includes a rotating 3D fruit bunch, smooth scroll-linked movement, background parallax, responsive layouts and reduced-motion support. After a successful prediction, **Download Prediction Report (PDF)** creates an A4 report in the browser with the image, attribution, prediction, confidence, grader time and five class probabilities. New, cleared or rejected inputs invalidate the previous download. Images and reports are processed locally in the browser.
 
-Download *An Ordinal Dataset for Ripeness Level Classification in Oil Palm Fruit Quality Grading* by Imam Mustafa Kamal, Solichin Mochammad, Latifah Nurahmi, Azis Natawijaya and Muhammad Kalili from [Mendeley Data](https://data.mendeley.com/datasets/424y96m6sw/1). DOI 10.17632/424y96m6sw.1. Licence CC BY 4.0.
+Camera access requires HTTPS or localhost and browser permission. The browser downloads the ONNX runtime from a CDN. The Streamlit app in `app.py` also supports uploads, camera capture and the two-stage classifier.
 
-Extract the dataset into `Dataset/Images/<class>/` and `Dataset/Train_val_test_split/`. Dataset files are excluded from Git. The manifest contains inferred similarity groups. Verified fruit identifiers were unavailable, so residual overlap is possible.
+## Recorded results
+
+The original fixed-split ResNet50 five-class test accuracy was **88.43%**. The two-stage held-out evaluation achieved **91.18%** across its mixed valid/invalid test set, with **86.60%** valid-fruit accuracy including rejections. These metrics use different evaluation sets and denominators.
+
+### Frozen-model RTX 3050 benchmark
+
+Three isolated runs per model used the same GPU-resident validation inputs, TensorFlow 2.10.1, 50 warm-ups and 100 timed calls per batch size per run. Times include synchronisation and model preprocessing and exclude image decoding and input transfer.
+
+| Grader | Parameters | Inference H5 MiB | Batch 1 median ms | Batch 1 p95 ms | Batch 16 images/s |
+|---|---:|---:|---:|---:|---:|
+| ResNet50 | 23,597,957 | 90.33 | 9.37 | 26.00 | 303.52 |
+| MobileNetV2 | 2,264,389 | 8.93 | 3.92 | 38.60 | 688.80 |
+| EfficientNetB0 | 4,055,976 | 15.84 | 5.31 | 7.41 | 490.27 |
+
+Inference H5 files omit optimizer state. These sizes are disk sizes, and timings depend on hardware and system load. Raw timings, checkpoint hashes and reload parity results are in [the study directory](results/inference_study_v1/).
+
+### Independent images
+
+The frozen validator was evaluated on 90 reviewed images from Open Images, iNaturalist and Wikimedia Commons. It rejected 77/77 negatives and accepted 12/13 genuine bunch images. Binary accuracy was 98.89%, precision 100.00%, recall 92.31% and F1 96.00%. False acceptance was 0/77 and false rejection 1/13. These observations do not establish perfect rejection.
+
+The study is small and uses a convenience sample. Positive and negative images come from different sources, so source shortcuts remain possible. Independent ripeness labels were not verified, and independent grade accuracy cannot be calculated. The earlier Commons challenge accepted only 2/5 valid bunch images. See [per-image predictions](results/inference_study_v1/independent_predictions.csv), [licences and credits](results/inference_study_v1/DATA_LICENSES.md), [image manifest](results/inference_study_v1/image_manifest.csv), [verification](results/inference_study_v1/verification.json) and [contact sheets](results/inference_study_v1/evidence/).
 
 ## Run locally
 
@@ -26,73 +40,42 @@ Use Python 3.10 or 3.11 in a virtual environment.
 
 ```bash
 python -m pip install -r requirements.txt
-python -m unittest discover -s tests -v
-python scripts/run_experiment.py
-python scripts/report.py
-streamlit run app.py
+python -m http.server 8765 --directory docs
 ```
 
-The experiment uses five head epochs and up to fifteen fine-tuning epochs per backbone, batch size 16, seed 42 and early stopping patience 10. The shared budget fits the local 4 GB GPU. Training defaults to ImageNet weights and requires Internet access for the first download. Use a GPU for practical training time. The run selects the model on validation macro F1, then evaluates all three models on the fixed test partition.
+Open `http://127.0.0.1:8765/`. To run the Streamlit app instead, use `streamlit run app.py`. Streamlit downloads checksum-pinned release artifacts on first use if local checkpoints are absent.
 
-The input pipeline emits RGB float32 values in [0, 255]. ResNet50 and MobileNetV2 apply their respective preprocessing inside the model. EfficientNetB0 includes its own rescaling. Training augmentation uses modest geometric changes. No colour augmentation is applied.
+## Models and data
 
-Use a new output directory for a new experiment. Preserve the recorded test results and avoid tuning against the test set. The supplied `runs/` weights are distributed separately from Git.
+The original trained weights remain available in [v1.0.0](https://github.com/Yuvanesan04/PalmGrade-AI/releases/tag/v1.0.0) for [ResNet50](https://github.com/Yuvanesan04/PalmGrade-AI/releases/download/v1.0.0/palmgrade-resnet50.h5), [MobileNetV2](https://github.com/Yuvanesan04/PalmGrade-AI/releases/download/v1.0.0/palmgrade-mobilenetv2.h5) and [EfficientNetB0](https://github.com/Yuvanesan04/PalmGrade-AI/releases/download/v1.0.0/palmgrade-efficientnetb0.h5). The [validator](https://github.com/Yuvanesan04/PalmGrade-AI/releases/download/v1.1.0/palmgrade-validator-mobilenetv2.h5) is pinned in `validator_manifest.json`. Place local checkpoints at `runs/<model>/best.h5` and the validator at `runs/validator_v1/best.h5`.
 
-## Dashboard
+The original dataset is [An Ordinal Dataset for Ripeness Level Classification in Oil Palm Fruit Quality Grading](https://data.mendeley.com/datasets/424y96m6sw/1) by Imam Mustafa Kamal, Solichin Mochammad, Latifah Nurahmi, Azis Natawijaya and Muhammad Kalili, CC BY 4.0. Extract it under `Dataset/`. The versioned split is in `manifests/split_v1.csv`. Similarity-based grouping cannot establish verified fruit identity. Gallery crops are documented in [their attribution](docs/samples/README.md).
 
-The dashboard loads the validation-selected model from `runs/<selected>/best.h5`. Alternatively, `model_manifest.json` points to a checksum-pinned release artifact that is downloaded on first use. The app displays genuine model probabilities and warmed inference time. It accepts JPEG and PNG uploads or a camera capture. Confidence scores may be poorly calibrated.
+## Verification and reproduction
 
-For Streamlit Community Cloud, connect this repository, choose `app.py`, and use Python 3.11. The selected model release and `model_manifest.json` must be available. The app requires outbound HTTPS access for its initial model download.
+```bash
+python -m unittest discover -s tests -v
+node --test tests/test_prediction_report.js tests/test_web_guard.js
+python scripts/verify_inference_study.py
+```
 
-## Reproduction and deployment
+Study verification requires the original local checkpoints. For a fresh benchmark use the recorded TensorFlow 2.10.1 GPU environment on Windows with Python 3.10, CUDA 11.2 and cuDNN 8.1, the original dataset and the frozen checkpoints. Keep recorded results intact by using new directories.
 
-Regenerate the split only when needed and review `docs/phase_2_preparation.md`. Use `requirements-prep.txt` and `python scripts/prepare_splits.py --dataset Dataset --out manifests --seed 42`. The checked-in manifest is the experiment reference.
+```powershell
+python scripts/restore_study_images.py
+python scripts/audit_study_duplicates.py
+python scripts/benchmark_inference.py --out results/inference_study_repeat
+Copy-Item results/inference_study_v1/image_manifest.csv results/inference_study_repeat/
+Copy-Item results/inference_study_v1/images results/inference_study_repeat/ -Recurse
+python scripts/evaluate_independent_study.py --study results/inference_study_repeat
+python scripts/audit_study_duplicates.py --study results/inference_study_repeat
+python scripts/report_inference_study.py --study results/inference_study_repeat
+```
 
-To export a newly selected model, run `python scripts/export_model.py --release-base https://github.com/OWNER/REPO/releases/download/VERSION`. Upload the generated H5 file to that release and commit the generated manifest. The export and result files must refer to the same experiment. See the Colab notebook for Drive integration.
+The study uses frozen weights and thresholds. The duplicate audit cannot exclude all shared scenes. For training and ONNX export methodology see [validator documentation](docs/validator.md) and [split preparation](docs/phase_2_preparation.md). Training is not required to run the dashboard or reproduce the benchmark.
 
-## Academic integrity
+## Limitations and acknowledgements
 
-AI assistance supported implementation, auditing, automation and report drafting. Review the code and independently verify the findings before submission. Acknowledge external resources and assistance according to course requirements.
+The validator can accept unrelated images and reject genuine bunches. Confidence is a model score and may be poorly calibrated. Lighting, background and unseen farms affect results. A photograph cannot establish internal fruit quality. Use human review for uncertain grades and before operational decisions.
 
-## Public browser deployment
-
-A second dashboard in `docs/` runs the selected model locally in the browser using ONNX Runtime Web. GitHub Pages serves the static files. Image data stays in the browser. Camera access requires HTTPS and user permission.
-
-The public dashboard includes five clickable dataset-example crops, labelled with their source labels, and a synthetic non-fruit document. Clicking an example executes the same inference path as an uploaded image. Source attribution and crop details are in `docs/samples/README.md`.
-
-The original heuristic screening implementation and its tests remain in the repository for historical reference. The current browser and Streamlit dashboards use the trained validator and the same grade-confidence abstention rule. The original gallery and its synthetic document now run through the two-stage pipeline.
-
-To regenerate the browser artifact after model selection, install `tf2onnx==1.16.1` and `onnxruntime==1.18.1` in a compatible TensorFlow 2.15 environment, then run `python scripts/export_web.py`. The script checks ONNX output against TensorFlow on a validation image. Serve `docs/` with `python -m http.server --directory docs` for local testing. The Streamlit dashboard remains available through `streamlit run app.py`.
-
-## Published dashboard and weights
-
-The public [PalmGrade AI dashboard](https://yuvanesan04.github.io/PalmGrade-AI/) runs the validator and selected ResNet50 model in the browser. The Streamlit implementation remains available locally or for Streamlit Community Cloud deployment.
-
-Download the trained models from the [v1.0.0 release](https://github.com/Yuvanesan04/PalmGrade-AI/releases/tag/v1.0.0).
-
-- [ResNet50](https://github.com/Yuvanesan04/PalmGrade-AI/releases/download/v1.0.0/palmgrade-resnet50.h5)
-- [MobileNetV2](https://github.com/Yuvanesan04/PalmGrade-AI/releases/download/v1.0.0/palmgrade-mobilenetv2.h5)
-- [EfficientNetB0](https://github.com/Yuvanesan04/PalmGrade-AI/releases/download/v1.0.0/palmgrade-efficientnetb0.h5)
-
-The ResNet50 release file omits optimizer state. The other two files contain the best training checkpoints. The dashboard verifies the ResNet50 artifact against `model_manifest.json`.
-
-To rebuild the report draft, install `reportlab` and run `python scripts/build_report.py`. Review the report and add your name and matric number before submission.
-
-## Recorded training settings
-
-The completed ResNet50 run used TensorFlow input autotuning. MobileNetV2 and EfficientNetB0 used a bounded input thread pool and `TF_CUDNN_USE_AUTOTUNE=0` after a native TensorFlow crash. The batch size, epochs, learning rates and split remained the same. Set `--input-autotune` on `scripts/train.py` to reproduce the ResNet50 input setting. For the other models, set the environment variable before training.
-
-To use downloaded checkpoints locally, place each file at `runs/<model>/best.h5`. Streamlit can also download the selected checkpoint automatically through the checksum-pinned release manifest.
-
-
-## Validator model download
-
-The two-stage dashboard requires the [MobileNetV2 validator](https://github.com/Yuvanesan04/PalmGrade-AI/releases/download/v1.1.0/palmgrade-validator-mobilenetv2.h5) from the v1.1.0 release. Streamlit downloads and verifies it using `validator_manifest.json`. For offline use, place it at `runs/validator_v1/best.h5` or set `PALMGRADE_VALIDATOR_PATH` to the file. A checksum mismatch prevents grading.
-
-The browser uses the checked-in `docs/validator.onnx` and `docs/validator.json`. The original v1.0.0 weights remain available above. The independent Commons challenge accepted only 2 of 5 valid bunch images. This prototype needs broader independent data before operational use.
-
-The grader also abstains when its maximum class score is below the pre-existing 0.60 low-confidence cutoff. The two-stage evaluation includes these abstentions.
-
-## Frozen-model inference study
-
-The [RTX 3050 benchmark and independent image study](results/inference_study_v1/REPORT.md) compare the three existing graders without retraining or changing thresholds. The study includes raw timing JSON, per-image predictions, source and licence attribution, contact sheets, and verification results in [results/inference_study_v1](results/inference_study_v1/).
+This project was developed for UniMAP IMJ41203 Artificial Intelligence. Dataset and independent-image creators are credited in the linked manifests. AI assistance supported implementation, auditing, automation and report drafting. Review the code and findings and acknowledge assistance according to course requirements. Individual assessment documents are kept outside this public repository.
