@@ -1,0 +1,182 @@
+{
+  "lock_sha256": "69a9564e178bd816318eb351bb6d987f1a9d77cff7d1dfcbce57f69a5fbe69c6",
+  "validator_sha256": "7d45382c2dcb4ac831131ec489cfb05751acd0fd48d699191b1b14c9720ddbd8",
+  "validator_threshold": 0.7198587656021118,
+  "n": 1089,
+  "false_acceptance": 0.002631578947368421,
+  "false_rejection": 0.0,
+  "grade_coverage_all": 0.5748393021120294,
+  "valid_grade_coverage": 0.8829337094499294,
+  "correct_grade_over_valid": 0.8208744710860366,
+  "correct_outcome_over_all": 0.8833792470156107,
+  "categories": {
+    "animals": {
+      "n": 55,
+      "validator_accepted": 0,
+      "graded": 0,
+      "correct_grade": 0
+    },
+    "artwork": {
+      "n": 38,
+      "validator_accepted": 0,
+      "graded": 0,
+      "correct_grade": 0
+    },
+    "buildings": {
+      "n": 55,
+      "validator_accepted": 0,
+      "graded": 0,
+      "correct_grade": 0
+    },
+    "documents": {
+      "n": 32,
+      "validator_accepted": 0,
+      "graded": 0,
+      "correct_grade": 0
+    },
+    "oil_palm": {
+      "n": 709,
+      "validator_accepted": 709,
+      "graded": 626,
+      "correct_grade": 582
+    },
+    "other_fruit": {
+      "n": 55,
+      "validator_accepted": 1,
+      "graded": 0,
+      "correct_grade": 0
+    },
+    "people": {
+      "n": 55,
+      "validator_accepted": 0,
+      "graded": 0,
+      "correct_grade": 0
+    },
+    "similar_fruit": {
+      "n": 35,
+      "validator_accepted": 0,
+      "graded": 0,
+      "correct_grade": 0
+    },
+    "vehicles": {
+      "n": 55,
+      "validator_accepted": 0,
+      "graded": 0,
+      "correct_grade": 0
+    }
+  },
+  "external": {
+    "n": 90,
+    "categories": {
+      "animals": {
+        "n": 12,
+        "validator_accepted": 0,
+        "graded": 0,
+        "grade_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "artwork": {
+        "n": 9,
+        "validator_accepted": 0,
+        "graded": 0,
+        "grade_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "buildings": {
+        "n": 6,
+        "validator_accepted": 0,
+        "graded": 0,
+        "grade_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "colorful_photos": {
+        "n": 12,
+        "validator_accepted": 0,
+        "graded": 0,
+        "grade_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "documents": {
+        "n": 7,
+        "validator_accepted": 0,
+        "graded": 0,
+        "grade_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "oil_palm_bunch": {
+        "n": 13,
+        "validator_accepted": 12,
+        "graded": 9,
+        "grade_counts": [
+          5,
+          2,
+          2,
+          0,
+          0
+        ]
+      },
+      "other_fruit": {
+        "n": 10,
+        "validator_accepted": 0,
+        "graded": 0,
+        "grade_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "people": {
+        "n": 9,
+        "validator_accepted": 0,
+        "graded": 0,
+        "grade_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "vehicles": {
+        "n": 12,
+        "validator_accepted": 0,
+        "graded": 0,
+        "grade_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "note": "No verified ripeness labels; grade accuracy cannot be measured."
+  }
+}

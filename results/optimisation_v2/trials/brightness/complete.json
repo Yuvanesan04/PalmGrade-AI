@@ -1,0 +1,129 @@
+{
+  "best_epoch": 1,
+  "weights_file": "best_epoch_001.weights.h5",
+  "weights_sha256": "216e26ecf43ccd41ada3b0312c803d9b1d22e19539f146c40e8edad84e7c8076",
+  "selection": {
+    "n": 236,
+    "accuracy": 0.9322033898305084,
+    "macro_precision": 0.9440955117679255,
+    "macro_recall": 0.9418105189829328,
+    "macro_f1": 0.941433971700725,
+    "ordinal_mae": 0.08898305084745763,
+    "nll": 0.25083892865042606,
+    "brier": 0.1188091983558755,
+    "ece_10": 0.04425923286074232,
+    "reliability_bins": [
+      {
+        "bin": 4,
+        "n": 2,
+        "accuracy": 0.5,
+        "confidence": 0.47577285258031615
+      },
+      {
+        "bin": 5,
+        "n": 9,
+        "accuracy": 0.6666666666666666,
+        "confidence": 0.5550004284700898
+      },
+      {
+        "bin": 6,
+        "n": 4,
+        "accuracy": 0.5,
+        "confidence": 0.6580131590886996
+      },
+      {
+        "bin": 7,
+        "n": 10,
+        "accuracy": 0.9,
+        "confidence": 0.7565914347348462
+      },
+      {
+        "bin": 8,
+        "n": 18,
+        "accuracy": 0.9444444444444444,
+        "confidence": 0.8628865879180821
+      },
+      {
+        "bin": 9,
+        "n": 193,
+        "accuracy": 0.9585492227979274,
+        "confidence": 0.9888992166323615
+      }
+    ],
+    "confusion_matrix": [
+      [
+        30,
+        0,
+        3,
+        0,
+        0
+      ],
+      [
+        2,
+        62,
+        7,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        73,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        28,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        27
+      ]
+    ],
+    "per_class": {
+      "Immature": {
+        "precision": 0.9375,
+        "recall": 0.9090909090909091,
+        "f1": 0.923076923076923,
+        "support": 33
+      },
+      "Partially Ripe": {
+        "precision": 0.9841269841269841,
+        "recall": 0.8611111111111112,
+        "f1": 0.9185185185185185,
+        "support": 72
+      },
+      "Fully Ripe": {
+        "precision": 0.8690476190476191,
+        "recall": 0.9733333333333334,
+        "f1": 0.9182389937106918,
+        "support": 75
+      },
+      "Overripe": {
+        "precision": 0.9655172413793104,
+        "recall": 0.9655172413793104,
+        "f1": 0.9655172413793104,
+        "support": 29
+      },
+      "Decayed": {
+        "precision": 0.9642857142857143,
+        "recall": 1.0,
+        "f1": 0.9818181818181818,
+        "support": 27
+      }
+    },
+    "coverage": 1.0,
+    "rejection_rate": 0.0,
+    "selective_accuracy": 0.9322033898305084
+  },
+  "parameters": 23597957,
+  "weight_bytes": 94631944,
+  "epochs_run": 3
+}

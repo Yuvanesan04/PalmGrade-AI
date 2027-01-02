@@ -1,0 +1,18 @@
+{
+  "filename": "PalmGrade_optimisation_v2_selected.zip",
+  "bytes": 120437824,
+  "sha256": "cfc5c94d8164f6a0892fedc644b4c495927f91a4306bd01cf708aa0a603d0b15",
+  "members": [
+    "runs/contrast/best_epoch_002.weights.h5",
+    "results/trials/contrast/config.json",
+    "results/trials/contrast/complete.json",
+    "runs/combined_mobilenetv2/best_epoch_003.weights.h5",
+    "results/trials/combined_mobilenetv2/config.json",
+    "results/trials/combined_mobilenetv2/complete.json",
+    "runs/combined_efficientnetb0/best_epoch_004.weights.h5",
+    "results/trials/combined_efficientnetb0/config.json",
+    "results/trials/combined_efficientnetb0/complete.json",
+    "results/locked_selection.json"
+  ],
+  "note": "Local archive. Restore runs/ entries into the work directory. Original checkpoints remain required and are excluded."
+}

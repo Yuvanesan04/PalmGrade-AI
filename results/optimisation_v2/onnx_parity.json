@@ -1,0 +1,49 @@
+{
+  "resnet50": {
+    "n": 32,
+    "checks": {
+      "temporary": {
+        "max_absolute_error": 2.0265579223632812e-06,
+        "argmax_agreement": 1.0,
+        "allclose_atol_1e-4_rtol_1e-3": true
+      },
+      "deployed": {
+        "max_absolute_error": 2.0265579223632812e-06,
+        "argmax_agreement": 1.0,
+        "allclose_atol_1e-4_rtol_1e-3": true
+      }
+    },
+    "tensorflow_tf32": false,
+    "checkpoint_sha256": "8966b03b26f6a4524bc5b74642f991b5ddbb777fd75b4ad5539ae821008f3b75",
+    "temporary_onnx_sha256": "d55cfd81168c00ad2231fdd6413729149f830c969044874f81f77987e480b5d9",
+    "opset": 13
+  },
+  "mobilenetv2": {
+    "n": 32,
+    "checks": {
+      "temporary": {
+        "max_absolute_error": 3.337860107421875e-06,
+        "argmax_agreement": 1.0,
+        "allclose_atol_1e-4_rtol_1e-3": true
+      }
+    },
+    "tensorflow_tf32": false,
+    "checkpoint_sha256": "ec1174fe51c08067097bb684057fddfb1aae8871a5f4fcfc059fc8582cbfe83e",
+    "temporary_onnx_sha256": "4b5f0249779b22b6928b10879944ce968e3fb73ac727064e081bad9ef21a1580",
+    "opset": 13
+  },
+  "efficientnetb0": {
+    "n": 32,
+    "checks": {
+      "temporary": {
+        "max_absolute_error": 1.430511474609375e-06,
+        "argmax_agreement": 1.0,
+        "allclose_atol_1e-4_rtol_1e-3": true
+      }
+    },
+    "tensorflow_tf32": false,
+    "checkpoint_sha256": "33828c3fd50190135b89d81ba512d1c8b87f8e20fcf648a1748a87435040f105",
+    "temporary_onnx_sha256": "005a2086affc4ac27d50dfd79f91178f38f599dde50ed22405f184adbaf3bb2b",
+    "opset": 13
+  }
+}

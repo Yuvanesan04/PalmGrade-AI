@@ -1,0 +1,39 @@
+{
+  "lock_sha256": "69a9564e178bd816318eb351bb6d987f1a9d77cff7d1dfcbce57f69a5fbe69c6",
+  "batch": 1,
+  "warmup_rounds": 15,
+  "rounds": 100,
+  "seed": 2026,
+  "tensorflow": "2.10.1",
+  "scope": "Interleaved synchronized GPU calls on predecoded audit input. Two-stage includes validator and all three selected graders, excludes file I/O, resizing and CPU blending.",
+  "timings": {
+    "resnet50_original": {
+      "median_ms": 139.07895000011194,
+      "p95_ms": 387.59881000223686
+    },
+    "resnet50_selected": {
+      "median_ms": 146.2893999996595,
+      "p95_ms": 361.07225500454655
+    },
+    "mobilenetv2_original": {
+      "median_ms": 98.68825000376091,
+      "p95_ms": 314.1764000003604
+    },
+    "mobilenetv2_selected": {
+      "median_ms": 112.94695000106003,
+      "p95_ms": 415.98725999829173
+    },
+    "efficientnetb0_original": {
+      "median_ms": 221.0384999998496,
+      "p95_ms": 480.65972999829677
+    },
+    "efficientnetb0_selected": {
+      "median_ms": 223.17675000158488,
+      "p95_ms": 581.2955099998362
+    },
+    "two_stage": {
+      "median_ms": 696.6820999987249,
+      "p95_ms": 1357.012959998974
+    }
+  }
+}

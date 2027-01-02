@@ -1,0 +1,23 @@
+{
+  "config": {
+    "model": "mobilenetv2",
+    "size": 224,
+    "batch": 8,
+    "epochs": 4,
+    "patience": 2,
+    "lr": 1e-05,
+    "schedule": "cosine",
+    "dropout": 0.3,
+    "depth": 0.3,
+    "brightness": 0.0,
+    "contrast": 0.12,
+    "blur": 0.0,
+    "geometry": false,
+    "class_weight": true,
+    "seed": 2026
+  },
+  "split_sha256": "562d97d514e23e13a8fabab4de4dc10a6343e194f1fbcacd670bd66341b34ac7",
+  "initial_sha256": "ec1174fe51c08067097bb684057fddfb1aae8871a5f4fcfc059fc8582cbfe83e",
+  "tensorflow": "2.10.1",
+  "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU"
+}

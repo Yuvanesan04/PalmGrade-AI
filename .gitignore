@@ -24,3 +24,4 @@ runs/validator_v1/
 # Private submission documents and local evidence
 /PalmGrade_Technical_Report.pdf
 /report_evidence/private/
+/runs/optimisation_v2/

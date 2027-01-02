@@ -1,0 +1,18 @@
+{
+  "lock_sha256": "69a9564e178bd816318eb351bb6d987f1a9d77cff7d1dfcbce57f69a5fbe69c6",
+  "historical_csv_sha256": "e8e9276b646c729f4c8a0c545e5f86b2c6703a4ef0b6cf07e8bd32f61baada2f",
+  "groups": 699,
+  "replicates": 5000,
+  "seed": 2026,
+  "accuracy_difference": 0.01833568406205932,
+  "macro_f1_difference": 0.020473053294933874,
+  "accuracy_difference_ci95": [
+    -0.002793393757080931,
+    0.038372486888111575
+  ],
+  "macro_f1_difference_ci95": [
+    0.0006879108628789158,
+    0.04041126538563924
+  ],
+  "note": "Paired percentile bootstrap over fixed test groups, comparing the locked candidate to historical ResNet predictions. Historical and reevaluated baseline confusion matrices match. Reporting only."
+}

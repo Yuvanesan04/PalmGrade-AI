@@ -1,0 +1,14 @@
+{
+  "lock_sha256": "69a9564e178bd816318eb351bb6d987f1a9d77cff7d1dfcbce57f69a5fbe69c6",
+  "batch": 1,
+  "warmup": 10,
+  "calls": 30,
+  "active_models": [
+    "resnet50",
+    "mobilenetv2",
+    "efficientnetb0"
+  ],
+  "median_ms": 200.0839000029373,
+  "p95_ms": 250.02386000305702,
+  "scope": "GPU validator plus active graders, synchronized outputs and CPU blending/calibration. Predecoded tensors; excludes file I/O and image resizing."
+}

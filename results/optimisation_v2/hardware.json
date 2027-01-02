@@ -1,0 +1,7 @@
+{
+  "python": "3.10.6",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "gpu_driver_memory_MiB": "NVIDIA GeForce RTX 3050 Laptop GPU, 581.80, 4096",
+  "cuda_toolkit": "11.2.2",
+  "cudnn": "8.1.0.77"
+}
