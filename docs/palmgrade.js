@@ -1,6 +1,7 @@
 const labels=["Immature","Partially Ripe","Fully Ripe","Overripe","Decayed"];
 const el=id=>document.getElementById(id);
-let graderPromise,validatorPromise,stream,busy=false;
+let graderPromise,validatorPromise,stream,busy=false,latestReport=null;
+function resetReport(){latestReport=null;el("prediction").hidden=true;if(el("report-status")) el("report-status").textContent="";}
 function status(message){el("status").textContent=message;}
 function configureRuntime(){
   if(typeof ort==="undefined") throw Error("ONNX Runtime could not load.");
@@ -30,9 +31,9 @@ async function getValidator(){
   })().catch(e=>{validatorPromise=null;throw e;});
   return validatorPromise;
 }
-async function classify(blob){
+async function classify(blob,source="Uploaded image"){
   if(busy) return;
-  busy=true; el("prediction").hidden=true;
+  busy=true; resetReport();
   try{
     if(blob.size>15*1024*1024) throw Error("Image exceeds 15 MB.");
     const bitmap=await createImageBitmap(blob);
@@ -69,6 +70,7 @@ async function classify(blob){
       const fill=document.createElement("div");fill.className="fill";fill.style.width=(100*p)+"%";track.append(fill);
       const value=document.createElement("span");value.textContent=(100*p).toFixed(1)+"%";row.append(name,track,value);el("bars").append(row);
     });
+    latestReport={blob,source,labels:[...labels],probabilities:probs,category:labels[best],confidence:probs[best],elapsed,timestamp:new Date().toISOString().replace("T"," ").slice(0,19)+" UTC"};
     status("Validation passed. Classification complete.");el("prediction").hidden=false;
   }catch(error){status("Classification unavailable. "+error.message);}
   finally{busy=false;}
@@ -78,29 +80,30 @@ function clearSelection(){
 }
 document.querySelectorAll("[data-src]").forEach(button=>button.addEventListener("click",async()=>{
   if(busy) return;
-  clearSelection();button.setAttribute("aria-pressed","true");
+  resetReport();clearSelection();button.setAttribute("aria-pressed","true");
   try{
     const response=await fetch(button.dataset.src);
     if(!response.ok) throw Error("Example unavailable.");
-    await classify(await response.blob());
-  }catch(e){el("prediction").hidden=true;status(e.message);}
+    await classify(await response.blob(),"Dataset demonstration: "+button.dataset.expected);
+  }catch(e){resetReport();status(e.message);}
 }));
 el("clear").addEventListener("click",()=>{
   if(busy) return;
-  clearSelection();el("file").value="";el("prediction").hidden=true;
+  clearSelection();el("file").value="";resetReport();
   const preview=el("preview");
   if(preview.src.startsWith("blob:")) URL.revokeObjectURL(preview.src);
   preview.removeAttribute("src");preview.hidden=true;el("empty").hidden=false;
   stopCamera();status("Waiting for an image.");
 });
-el("file").addEventListener("change",e=>{if(e.target.files[0]){clearSelection();classify(e.target.files[0]);}});
+el("file").addEventListener("change",e=>{if(e.target.files[0]){clearSelection();classify(e.target.files[0],"Uploaded image");}});
 document.querySelectorAll("[data-example]").forEach(button=>button.addEventListener("click",async()=>{
+  if(busy) return;
   try{
-    clearSelection();
+    resetReport();clearSelection();
     const response=await fetch("./examples/"+button.dataset.example+".jpg");
     if(!response.ok) throw Error("Example unavailable.");
-    await classify(await response.blob());
-  }catch(e){el("prediction").hidden=true;status(e.message);}
+    await classify(await response.blob(),"Dataset training example: "+labels[Number(button.dataset.example)]);
+  }catch(e){resetReport();status(e.message);}
 }));
 function stopCamera(){
   if(stream) stream.getTracks().forEach(t=>t.stop());
@@ -116,9 +119,20 @@ el("camera").addEventListener("click",async()=>{
 el("capture").addEventListener("click",()=>{
   const video=el("video");if(!video.videoWidth){status("Camera is still starting.");return;}
   const canvas=document.createElement("canvas");canvas.width=video.videoWidth;canvas.height=video.videoHeight;
-  canvas.getContext("2d").drawImage(video,0,0);canvas.toBlob(blob=>{stopCamera();if(blob) classify(blob);},"image/jpeg",.92);
+  canvas.getContext("2d").drawImage(video,0,0);canvas.toBlob(blob=>{stopCamera();if(blob) classify(blob,"Camera capture");},"image/jpeg",.92);
 });
 el("stop").addEventListener("click",stopCamera);
 // Compatibility for cached older pages: the current dashboard links to the full evaluation.
 if(el("model")) el("model").textContent="See the technical evaluation in the project repository.";
 if(el("pipeline")) el("pipeline").textContent="";
+
+
+// Download only a successful result from this exact input. No image upload or server-side generation.
+if(el("download-report")) el("download-report").addEventListener("click",async()=>{
+  const report=latestReport,button=el("download-report"),message=el("report-status");
+  if(!report||busy) return;
+  button.disabled=true;message.textContent="Preparing PDF…";
+  try{await PalmGradeReport.download(report);if(latestReport===report) message.textContent="PDF download requested.";}
+  catch(error){if(latestReport===report) message.textContent="PDF could not be created. "+error.message;}
+  finally{button.disabled=false;}
+});
