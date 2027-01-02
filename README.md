@@ -18,6 +18,49 @@ Camera access requires HTTPS or localhost and browser permission. The browser do
 
 The original fixed-split ResNet50 five-class test accuracy was **88.43%**. The two-stage held-out evaluation achieved **91.18%** across its mixed valid/invalid test set, with **86.60%** valid-fruit accuracy including rejections. These metrics use different evaluation sets and denominators.
 
+### Optimisation V2 — experimental study
+
+The final deployed system remains the original **MobileNetV2 input validator
+followed by ResNet50**. The V2 equal-weight ensemble was evaluated separately on
+the fixed 709-image grader test split after validation-only selection.
+
+| Grader | Accuracy | Macro F1 |
+|---|---:|---:|
+| Original ResNet50 | 88.43% | 89.74% |
+| Selected V2 ResNet50 | 88.43% | 90.31% |
+| Selected V2 MobileNetV2 | 83.50% | 85.67% |
+| Selected V2 EfficientNetB0 | 87.17% | 88.77% |
+| V2 equal-weight ensemble | 90.27% | 91.79% |
+
+The ensemble improved the point estimates by about 1.83 percentage points in
+accuracy and 2.05 points in macro F1. The paired group-bootstrap 95% interval
+for the accuracy difference was −0.28 to +3.84 points. Its entropy rule accepted
+88.29% of valid test images with 92.97% selective accuracy. The 92% accuracy
+and 93% macro F1 targets were not reached.
+
+ResNet50 remains the deployment choice because the accuracy interval includes
+zero, the ensemble requires three graders and additional memory and latency,
+and its abstention rule reduces coverage. The established single-grader ONNX
+pipeline also remains unchanged. The V2 study used short warm-started trials,
+one seed and historically exposed validation data. Independent images lack
+verified ripeness labels. These results support further evaluation of the
+ensemble and do not establish a deployment-ready gain.
+
+The [complete V2 report](results/optimisation_v2/REPORT.md) includes all 17
+trials, metrics, calibration, robustness, timing and limitations. See
+[trial configurations and histories](results/optimisation_v2/trials/),
+[training graphs and confusion matrices](results/optimisation_v2/figures/),
+[locked selection](results/optimisation_v2/locked_selection.json),
+[final evaluation](results/optimisation_v2/final_evaluation.json),
+[paired analysis](results/optimisation_v2/paired_bootstrap.json) and
+[checkpoint verification](results/optimisation_v2/verification.json).
+The experimental checkpoints are separate from the deployed weights.
+
+For a fresh study run, follow the [V2 reproduction instructions](docs/optimisation-v2-reproduction.md)
+with the pinned GPU environment, original checkpoints and fixed dataset.
+Use fresh output and work directories to preserve the recorded results.
+Training is optional for inspecting the published evidence.
+
 ### Frozen-model RTX 3050 benchmark
 
 Three isolated runs per model used the same GPU-resident validation inputs, TensorFlow 2.10.1, 50 warm-ups and 100 timed calls per batch size per run. Times include synchronisation and model preprocessing and exclude image decoding and input transfer.
