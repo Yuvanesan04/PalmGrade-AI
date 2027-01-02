@@ -35,6 +35,10 @@ The [figure manifest](report_evidence/final_revision_v1/figure_manifest.json)
 records labels, scores and checksums. The original evaluation metrics, models,
 thresholds and live dashboard remain unchanged.
 
+[Final submission figures](report_evidence/final_submission/README.md) include
+the original training augmentations and enlarged labels for the three frozen
+prediction figures, with verification and reproduction details.
+
 ## Dashboard
 
 The GitHub Pages dashboard uses ONNX Runtime Web to run a MobileNetV2 input validator followed by the ResNet50 ripeness grader. Upload a JPEG or PNG, capture an image with the camera, or select one of five gallery examples. Each input follows the same inference path. Rejected inputs and grades below the frozen 0.60 confidence cutoff receive no grade. The validator threshold is 0.7198587656021118.
