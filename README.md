@@ -59,6 +59,8 @@ A second dashboard in `docs/` runs the selected model locally in the browser usi
 
 The public dashboard includes five clickable dataset-example crops, labelled with their source labels, and a synthetic non-fruit document. Clicking an example executes the same inference path as an uploaded image. Source attribution and crop details are in `docs/samples/README.md`.
 
+After successful validation and grading, the browser dashboard offers a downloadable A4 prediction PDF with the input image, source type, selected class, confidence, all five class probabilities, grader inference time and UTC timestamp. The PDF is generated locally by `docs/prediction-report.js` without transmitting the image. Rejected or cleared inputs do not expose a report download. The public interface also uses lightweight CSS 3D sample cards and result transitions with reduced-motion support.
+
 The original heuristic screening implementation and its tests remain in the repository for historical reference. The current browser and Streamlit dashboards use the trained validator and the same grade-confidence abstention rule. The original gallery and its synthetic document now run through the two-stage pipeline.
 
 To regenerate the browser artifact after model selection, install `tf2onnx==1.16.1` and `onnxruntime==1.18.1` in a compatible TensorFlow 2.15 environment, then run `python scripts/export_web.py`. The script checks ONNX output against TensorFlow on a validation image. Serve `docs/` with `python -m http.server --directory docs` for local testing. The Streamlit dashboard remains available through `streamlit run app.py`.
