@@ -6,6 +6,35 @@ PalmGrade AI is an agricultural decision-support prototype for classifying oil p
 
 [Live deployment screenshots and test results](report_evidence/README.md)
 
+### Final held-out verification
+
+The [final report revision](report_evidence/final_revision_v1/REPORT_REVISION.md)
+contains ten live dashboard screenshots from the fixed 709-image test split.
+Each maturity class has one correct and one incorrect issued prediction.
+All ten dashboard classes matched the historical offline predictions and
+same-pixel offline ONNX inference. These selected examples illustrate behaviour
+and do not estimate accuracy.
+
+Confidence can differ across resize paths. One Decayed image was predicted
+Overripe at 64.0% in the browser and 87.36% in the historical CSV. The
+[preprocessing audit](report_evidence/final_revision_v1/preprocessing_audit.json)
+and [same-tensor comparison](report_evidence/final_revision_v1/offline_comparison.json)
+document the difference. The [browser records](report_evidence/final_revision_v1/browser_results.json)
+link each test to its screenshot in the report. The [live asset audit](report_evidence/final_revision_v1/live_artifacts.json)
+confirms the deployed model, validator and script match the committed files.
+Mobile camera functionality is recorded as owner-reported manual verification.
+No device details or camera capture evidence were supplied.
+
+| Frozen model | Held-out sample predictions | Precision–recall |
+|---|---|---|
+| ResNet50 | [Sample figure](report_evidence/final_revision_v1/resnet50_sample_predictions.png) | [PR figure](report_evidence/final_revision_v1/resnet50_precision_recall.png) |
+| MobileNetV2 | [Sample figure](report_evidence/final_revision_v1/mobilenetv2_sample_predictions.png) | [PR figure](report_evidence/final_revision_v1/mobilenetv2_precision_recall.png) |
+| EfficientNetB0 | [Sample figure](report_evidence/final_revision_v1/efficientnetb0_sample_predictions.png) | [PR figure](report_evidence/final_revision_v1/efficientnetb0_precision_recall.png) |
+
+The [figure manifest](report_evidence/final_revision_v1/figure_manifest.json)
+records labels, scores and checksums. The original evaluation metrics, models,
+thresholds and live dashboard remain unchanged.
+
 ## Dashboard
 
 The GitHub Pages dashboard uses ONNX Runtime Web to run a MobileNetV2 input validator followed by the ResNet50 ripeness grader. Upload a JPEG or PNG, capture an image with the camera, or select one of five gallery examples. Each input follows the same inference path. Rejected inputs and grades below the frozen 0.60 confidence cutoff receive no grade. The validator threshold is 0.7198587656021118.
