@@ -4,6 +4,8 @@ PalmGrade AI is an agricultural decision-support prototype for classifying oil p
 
 **[Open the live dashboard](https://yuvanesan04.github.io/PalmGrade-AI/)** · [Benchmark and independent-image report](results/inference_study_v1/REPORT.md) · [Two-stage evaluation](docs/validator_report.md)
 
+[Live deployment screenshots and test results](report_evidence/README.md)
+
 ## Dashboard
 
 The GitHub Pages dashboard uses ONNX Runtime Web to run a MobileNetV2 input validator followed by the ResNet50 ripeness grader. Upload a JPEG or PNG, capture an image with the camera, or select one of five gallery examples. Each input follows the same inference path. Rejected inputs and grades below the frozen 0.60 confidence cutoff receive no grade. The validator threshold is 0.7198587656021118.
