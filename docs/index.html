@@ -4,13 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PalmGrade AI</title>
-  <link rel="stylesheet" href="./site.css?v=3">
+  <link rel="stylesheet" href="./site.css?v=4">
   <script defer src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.18.0/dist/ort.min.js"></script>
-  <script defer src="./palmgrade.js?v=4"></script>
+  <script defer src="./prediction-report.js?v=1"></script>
+  <script defer src="./palmgrade.js?v=5"></script>
 </head>
 <body>
-  <header><div class="wrap"><span class="eyebrow">AGRICULTURAL QUALITY LAB</span>
-    <h1>PalmGrade AI</h1><p>Oil palm fruit ripeness classification</p></div></header>
+  <header><div class="wrap hero-layout"><div class="hero-copy"><span class="eyebrow">AGRICULTURAL QUALITY LAB</span>
+    <h1>PalmGrade AI</h1><p>Oil palm fruit ripeness classification</p></div>
+    <div class="hero-stack" aria-hidden="true">
+      <div class="hero-photo hero-photo-left"><img src="./samples/immature.jpg" alt=""></div>
+      <div class="hero-photo hero-photo-right"><img src="./samples/overripe.jpg" alt=""></div>
+      <div class="hero-photo hero-photo-main"><img src="./samples/fully-ripe.jpg" alt=""></div>
+    </div></div></header>
   <main class="wrap">
     <section class="intro"><h2>Grade a fruit bunch</h2>
       <p>Upload a clear image, capture one with your camera or select a fruit example. Images are checked before grading in your browser.</p></section>
@@ -43,6 +49,8 @@
           <div><small>Inference time</small><strong id="latency"></strong></div></div>
           <p id="warning" class="warning" hidden>Low confidence. Review the image and seek human grading.</p>
           <h4>Class probabilities</h4><div id="bars"></div>
+          <div class="report-actions"><button id="download-report" class="report-button" type="button">Download prediction PDF</button>
+            <small id="report-status" role="status" aria-live="polite"></small></div>
         </div>
       </section>
     </div>
@@ -50,3 +58,4 @@
   <footer class="wrap">Visual grading estimates can be incorrect or unavailable; review uncertain results manually. <a href="https://github.com/Yuvanesan04/PalmGrade-AI/blob/main/docs/validator_report.md" target="_blank" rel="noopener noreferrer">Technical evaluation and limitations</a>.</footer>
 </body>
 </html>
+
