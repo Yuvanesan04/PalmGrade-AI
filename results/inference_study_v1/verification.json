@@ -1,0 +1,26 @@
+{
+  "verified": true,
+  "images": 90,
+  "confusion_matrix": [
+    [
+      77,
+      0
+    ],
+    [
+      1,
+      12
+    ]
+  ],
+  "models": [
+    "resnet50",
+    "mobilenetv2",
+    "efficientnetb0"
+  ],
+  "manifest_sha256": "ef2a289cbcbca262dc5c17e0e33d3c7ef1e32d94dfc25d29bf431c0929b91d1a",
+  "checkpoint_sha256": {
+    "validator": "7d45382c2dcb4ac831131ec489cfb05751acd0fd48d699191b1b14c9720ddbd8",
+    "resnet50": "8966b03b26f6a4524bc5b74642f991b5ddbb777fd75b4ad5539ae821008f3b75",
+    "mobilenetv2": "ec1174fe51c08067097bb684057fddfb1aae8871a5f4fcfc059fc8582cbfe83e",
+    "efficientnetb0": "33828c3fd50190135b89d81ba512d1c8b87f8e20fcf648a1748a87435040f105"
+  }
+}

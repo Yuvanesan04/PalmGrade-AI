@@ -1,0 +1,152 @@
+{
+  "hardware": "NVIDIA GeForce RTX 3050 Laptop GPU, 581.80, 4096 MiB",
+  "rounds": 3,
+  "warmup_per_batch": 50,
+  "iterations_per_round": 100,
+  "order": [
+    "mobilenetv2",
+    "resnet50",
+    "efficientnetb0",
+    "efficientnetb0",
+    "mobilenetv2",
+    "resnet50",
+    "efficientnetb0",
+    "resnet50",
+    "mobilenetv2"
+  ],
+  "timing": "GPU-resident inputs, tf.function float32, TF32 enabled, output.numpy() synchronisation included; decode excluded",
+  "models": {
+    "resnet50": {
+      "checkpoint_sha256": "8966b03b26f6a4524bc5b74642f991b5ddbb777fd75b4ad5539ae821008f3b75",
+      "checkpoint_bytes": 232355856,
+      "parameters": 23597957,
+      "weight_tensor_bytes": 94391828,
+      "inference_h5_bytes": 94719288,
+      "reload_max_abs_error": 0.0,
+      "tensorflow": "2.10.1",
+      "gpu": {
+        "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "compute_capability": [
+          8,
+          6
+        ]
+      },
+      "batches": {
+        "1": {
+          "n": 300,
+          "mean_ms": 13.000420666666669,
+          "median_ms": 9.36535,
+          "p95_ms": 26.001665000000003,
+          "std_ms": 11.73859910923955,
+          "images_per_second_at_mean": 76.92058785174694,
+          "round_mean_ms": [
+            20.373939,
+            9.583421,
+            9.043902000000001
+          ]
+        },
+        "16": {
+          "n": 300,
+          "mean_ms": 52.714519333333335,
+          "median_ms": 51.9116,
+          "p95_ms": 57.30486,
+          "std_ms": 3.7287186078365075,
+          "images_per_second_at_mean": 303.52169008363904,
+          "round_mean_ms": [
+            54.272073999999996,
+            51.9154,
+            51.956084000000004
+          ]
+        }
+      }
+    },
+    "mobilenetv2": {
+      "checkpoint_sha256": "ec1174fe51c08067097bb684057fddfb1aae8871a5f4fcfc059fc8582cbfe83e",
+      "checkpoint_bytes": 23700360,
+      "parameters": 2264389,
+      "weight_tensor_bytes": 9057556,
+      "inference_h5_bytes": 9364480,
+      "reload_max_abs_error": 0.0,
+      "tensorflow": "2.10.1",
+      "gpu": {
+        "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "compute_capability": [
+          8,
+          6
+        ]
+      },
+      "batches": {
+        "1": {
+          "n": 300,
+          "mean_ms": 8.684829666666666,
+          "median_ms": 3.9228,
+          "p95_ms": 38.59889000000001,
+          "std_ms": 12.050507823338949,
+          "images_per_second_at_mean": 115.14330601532812,
+          "round_mean_ms": [
+            18.883715000000002,
+            3.1193089999999994,
+            4.051465
+          ]
+        },
+        "16": {
+          "n": 300,
+          "mean_ms": 23.228655999999997,
+          "median_ms": 20.15055,
+          "p95_ms": 47.36272,
+          "std_ms": 8.290363494439232,
+          "images_per_second_at_mean": 688.804380244815,
+          "round_mean_ms": [
+            29.599023000000003,
+            20.059072999999998,
+            20.027872
+          ]
+        }
+      }
+    },
+    "efficientnetb0": {
+      "checkpoint_sha256": "33828c3fd50190135b89d81ba512d1c8b87f8e20fcf648a1748a87435040f105",
+      "checkpoint_bytes": 41190776,
+      "parameters": 4055976,
+      "weight_tensor_bytes": 16223908,
+      "inference_h5_bytes": 16611304,
+      "reload_max_abs_error": 0.0,
+      "tensorflow": "2.10.1",
+      "gpu": {
+        "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "compute_capability": [
+          8,
+          6
+        ]
+      },
+      "batches": {
+        "1": {
+          "n": 300,
+          "mean_ms": 5.751936000000001,
+          "median_ms": 5.31155,
+          "p95_ms": 7.405925000000001,
+          "std_ms": 1.1833937964335175,
+          "images_per_second_at_mean": 173.85450742150118,
+          "round_mean_ms": [
+            5.2470479999999995,
+            5.89153,
+            6.117229999999998
+          ]
+        },
+        "16": {
+          "n": 300,
+          "mean_ms": 32.635193,
+          "median_ms": 32.594,
+          "p95_ms": 33.103085,
+          "std_ms": 0.2796992372489895,
+          "images_per_second_at_mean": 490.26828185143563,
+          "round_mean_ms": [
+            32.61490799999999,
+            32.574885,
+            32.715786
+          ]
+        }
+      }
+    }
+  }
+}

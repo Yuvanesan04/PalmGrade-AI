@@ -1,0 +1,153 @@
+{
+  "n": 90,
+  "threshold": 0.7198587656021118,
+  "grade_min_confidence": 0.6,
+  "manifest_sha256": "ef2a289cbcbca262dc5c17e0e33d3c7ef1e32d94dfc25d29bf431c0929b91d1a",
+  "checkpoint_sha256": {
+    "validator": "7d45382c2dcb4ac831131ec489cfb05751acd0fd48d699191b1b14c9720ddbd8",
+    "resnet50": "8966b03b26f6a4524bc5b74642f991b5ddbb777fd75b4ad5539ae821008f3b75",
+    "mobilenetv2": "ec1174fe51c08067097bb684057fddfb1aae8871a5f4fcfc059fc8582cbfe83e",
+    "efficientnetb0": "33828c3fd50190135b89d81ba512d1c8b87f8e20fcf648a1748a87435040f105"
+  },
+  "confusion_matrix_labels": [
+    "invalid",
+    "valid"
+  ],
+  "confusion_matrix": [
+    [
+      77,
+      0
+    ],
+    [
+      1,
+      12
+    ]
+  ],
+  "accuracy": 0.9888888888888889,
+  "precision": 1.0,
+  "recall": 0.9230769230769231,
+  "f1": 0.96,
+  "false_acceptance_rate": 0.0,
+  "false_rejection_rate": 0.07692307692307693,
+  "far_wilson95": [
+    0.0,
+    0.04751842528243159
+  ],
+  "frr_wilson95": [
+    0.013710421242557114,
+    0.3331395092109872
+  ],
+  "categories": {
+    "animals": {
+      "n": 12,
+      "accepted": 0,
+      "acceptance_rate": 0.0,
+      "wilson95": [
+        0.0,
+        0.24249400665523077
+      ]
+    },
+    "artwork": {
+      "n": 9,
+      "accepted": 0,
+      "acceptance_rate": 0.0,
+      "wilson95": [
+        0.0,
+        0.2991450484195325
+      ]
+    },
+    "buildings": {
+      "n": 6,
+      "accepted": 0,
+      "acceptance_rate": 0.0,
+      "wilson95": [
+        0.0,
+        0.39033428790215224
+      ]
+    },
+    "colorful_photos": {
+      "n": 12,
+      "accepted": 0,
+      "acceptance_rate": 0.0,
+      "wilson95": [
+        0.0,
+        0.24249400665523077
+      ]
+    },
+    "documents": {
+      "n": 7,
+      "accepted": 0,
+      "acceptance_rate": 0.0,
+      "wilson95": [
+        0.0,
+        0.35433043506667483
+      ]
+    },
+    "oil_palm_bunch": {
+      "n": 13,
+      "accepted": 12,
+      "acceptance_rate": 0.9230769230769231,
+      "wilson95": [
+        0.6668604907890129,
+        0.9862895787574429
+      ]
+    },
+    "other_fruit": {
+      "n": 10,
+      "accepted": 0,
+      "acceptance_rate": 0.0,
+      "wilson95": [
+        2.7755575615628914e-17,
+        0.27753279986287815
+      ]
+    },
+    "people": {
+      "n": 9,
+      "accepted": 0,
+      "acceptance_rate": 0.0,
+      "wilson95": [
+        0.0,
+        0.2991450484195325
+      ]
+    },
+    "vehicles": {
+      "n": 12,
+      "accepted": 0,
+      "acceptance_rate": 0.0,
+      "wilson95": [
+        0.0,
+        0.24249400665523077
+      ]
+    }
+  },
+  "grader_outputs": {
+    "resnet50": {
+      "valid_grades_issued": 12,
+      "invalid_grades_issued": 0,
+      "grade_distribution": {
+        "Immature": 8,
+        "Fully Ripe": 2,
+        "Partially Ripe": 2
+      }
+    },
+    "mobilenetv2": {
+      "valid_grades_issued": 12,
+      "invalid_grades_issued": 0,
+      "grade_distribution": {
+        "Immature": 6,
+        "Partially Ripe": 5,
+        "Fully Ripe": 1
+      }
+    },
+    "efficientnetb0": {
+      "valid_grades_issued": 11,
+      "invalid_grades_issued": 0,
+      "grade_distribution": {
+        "Immature": 6,
+        "Partially Ripe": 3,
+        "Fully Ripe": 2
+      }
+    }
+  },
+  "limitation": "Convenience sample. Ripeness ground truth was not verified, so grade accuracy is unavailable."
+}

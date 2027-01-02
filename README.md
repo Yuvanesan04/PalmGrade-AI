@@ -92,3 +92,7 @@ The two-stage dashboard requires the [MobileNetV2 validator](https://github.com/
 The browser uses the checked-in `docs/validator.onnx` and `docs/validator.json`. The original v1.0.0 weights remain available above. The independent Commons challenge accepted only 2 of 5 valid bunch images. This prototype needs broader independent data before operational use.
 
 The grader also abstains when its maximum class score is below the pre-existing 0.60 low-confidence cutoff. The two-stage evaluation includes these abstentions.
+
+## Frozen-model inference study
+
+The [RTX 3050 benchmark and independent image study](results/inference_study_v1/REPORT.md) compare the three existing graders without retraining or changing thresholds. The study includes raw timing JSON, per-image predictions, source and licence attribution, contact sheets, and verification results in [results/inference_study_v1](results/inference_study_v1/).

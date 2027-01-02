@@ -1,0 +1,83 @@
+/* Motion uses the existing green palette and keeps the layout unchanged. */
+:root {
+  --motion-control: 190ms;
+  --motion-card: 240ms;
+  --motion-ease: cubic-bezier(.2,.7,.2,1);
+  --glass-fill: rgba(255,255,255,.78);
+}
+
+.card {
+  position: relative;
+  isolation: isolate;
+  background: #fff;
+}
+
+@supports (backdrop-filter: blur(4px)) or (-webkit-backdrop-filter: blur(4px)) {
+  .card {
+    background: var(--glass-fill);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+  }
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(255,255,255,.75), transparent 45%, rgba(40,116,74,.06));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--motion-card) var(--motion-ease);
+}
+
+.card:focus-within::before { opacity: 1; }
+
+button {
+  transition: transform var(--motion-control) var(--motion-ease), opacity var(--motion-control) var(--motion-ease);
+}
+button:focus-visible, .examples summary:focus-visible {
+  outline: 2px solid #28744a;
+  outline-offset: 3px;
+}
+
+.examples summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+.examples summary::-webkit-details-marker { display: none; }
+.examples summary::after {
+  content: "";
+  width: .48rem;
+  height: .48rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg) translateY(-2px);
+  transition: transform var(--motion-control) var(--motion-ease);
+}
+.examples[open] summary::after { transform: rotate(225deg) translateY(-2px); }
+.examples[open]:not(.is-closing) .example-grid {
+  animation: dropdown-in var(--motion-control) var(--motion-ease) both;
+}
+.examples.is-closing .example-grid {
+  animation: dropdown-out var(--motion-control) var(--motion-ease) both;
+}
+@keyframes dropdown-in {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes dropdown-out {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-5px); }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .card { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card, .card::before, button, .examples summary::after { transition: none; }
+  .examples[open] .example-grid, .examples.is-closing .example-grid { animation: none; }
+}

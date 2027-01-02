@@ -30,7 +30,7 @@ async function getValidator(){
   })().catch(e=>{validatorPromise=null;throw e;});
   return validatorPromise;
 }
-async function classify(blob){
+async function classify(blob,reportId){
   if(busy) return;
   busy=true; el("prediction").hidden=true;
   try{
@@ -70,6 +70,7 @@ async function classify(blob){
       const value=document.createElement("span");value.textContent=(100*p).toFixed(1)+"%";row.append(name,track,value);el("bars").append(row);
     });
     status("Validation passed. Classification complete.");el("prediction").hidden=false;
+    PredictionReport.complete(reportId,blob,{category:labels[best],confidence:probs[best],elapsed,probs});
   }catch(error){status("Classification unavailable. "+error.message);}
   finally{busy=false;}
 }
@@ -78,14 +79,16 @@ function clearSelection(){
 }
 document.querySelectorAll("[data-src]").forEach(button=>button.addEventListener("click",async()=>{
   if(busy) return;
+  const reportId=PredictionReport.begin(button.dataset.src.includes("non-fruit") ? "PalmGrade synthetic document fixture." : PredictionReport.dataset+". Demo crop, JPEG re-encoded.");
   clearSelection();button.setAttribute("aria-pressed","true");
   try{
     const response=await fetch(button.dataset.src);
     if(!response.ok) throw Error("Example unavailable.");
-    await classify(await response.blob());
+    await classify(await response.blob(),reportId);
   }catch(e){el("prediction").hidden=true;status(e.message);}
 }));
 el("clear").addEventListener("click",()=>{
+  PredictionReport.begin();
   if(busy) return;
   clearSelection();el("file").value="";el("prediction").hidden=true;
   const preview=el("preview");
@@ -93,13 +96,14 @@ el("clear").addEventListener("click",()=>{
   preview.removeAttribute("src");preview.hidden=true;el("empty").hidden=false;
   stopCamera();status("Waiting for an image.");
 });
-el("file").addEventListener("change",e=>{if(e.target.files[0]){clearSelection();classify(e.target.files[0]);}});
+el("file").addEventListener("change",e=>{if(e.target.files[0]){const reportId=PredictionReport.begin("User-uploaded image. Attribution not supplied.");clearSelection();classify(e.target.files[0],reportId);}});
 document.querySelectorAll("[data-example]").forEach(button=>button.addEventListener("click",async()=>{
+  const reportId=PredictionReport.begin(PredictionReport.dataset+". Training example "+button.dataset.example+". JPEG re-encoded.");
   try{
     clearSelection();
     const response=await fetch("./examples/"+button.dataset.example+".jpg");
     if(!response.ok) throw Error("Example unavailable.");
-    await classify(await response.blob());
+    await classify(await response.blob(),reportId);
   }catch(e){el("prediction").hidden=true;status(e.message);}
 }));
 function stopCamera(){
@@ -107,6 +111,7 @@ function stopCamera(){
   stream=null;el("video").hidden=true;el("capture").hidden=true;el("stop").hidden=true;el("camera").hidden=false;
 }
 el("camera").addEventListener("click",async()=>{
+  PredictionReport.begin();
   try{
     if(!navigator.mediaDevices) throw Error("Camera is unavailable in this browser.");
     stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"},audio:false});
@@ -115,13 +120,8 @@ el("camera").addEventListener("click",async()=>{
 });
 el("capture").addEventListener("click",()=>{
   const video=el("video");if(!video.videoWidth){status("Camera is still starting.");return;}
+  const reportId=PredictionReport.begin("Camera capture. Attribution not supplied.");
   const canvas=document.createElement("canvas");canvas.width=video.videoWidth;canvas.height=video.videoHeight;
-  canvas.getContext("2d").drawImage(video,0,0);canvas.toBlob(blob=>{stopCamera();if(blob) classify(blob);},"image/jpeg",.92);
+  canvas.getContext("2d").drawImage(video,0,0);canvas.toBlob(blob=>{stopCamera();if(blob) classify(blob,reportId);},"image/jpeg",.92);
 });
 el("stop").addEventListener("click",stopCamera);
-fetch("./metrics.json").then(r=>{if(!r.ok) throw Error();return r.json();}).then(m=>{
-  el("model").textContent=m.model+" · Original single-stage test accuracy "+(100*m.accuracy).toFixed(2)+"% · Browser inference uses ONNX Runtime Web.";
-}).catch(()=>{el("model").textContent="Evaluation information unavailable.";});
-fetch("./pipeline_metrics.json").then(r=>{if(!r.ok) throw Error();return r.json();}).then(m=>{
-  el("pipeline").textContent="Two-stage held-out accuracy "+(100*m.end_to_end.accuracy).toFixed(2)+"% · Valid fruit accuracy including rejections "+(100*m.end_to_end.valid_fruit_accuracy_including_rejections).toFixed(2)+"%.";
-}).catch(()=>{el("pipeline").textContent="Two-stage evaluation unavailable.";});

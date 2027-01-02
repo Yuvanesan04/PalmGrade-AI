@@ -5,14 +5,156 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PalmGrade AI</title>
   <link rel="stylesheet" href="./site.css?v=3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./observatory.css?v=5">
   <script defer src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.18.0/dist/ort.min.js"></script>
-  <script defer src="./palmgrade.js?v=3"></script>
+  <script defer src="./prediction-report.js?v=2"></script>
+  <script defer src="./palmgrade.js?v=5"></script>
+  <script defer src="./motion.js?v=2"></script>
+  <script type="module" src="./observatory.js?v=5"></script>
 </head>
 <body>
-  <header><div class="wrap"><span class="eyebrow">AGRICULTURAL QUALITY LAB</span>
-    <h1>PalmGrade AI</h1><p>Oil palm fruit ripeness classification</p></div></header>
+  <div class="observatory-atmosphere" aria-hidden="true">
+    <div class="atmosphere-landscape"></div>
+    <div class="atmosphere-fronds"></div>
+    <div class="atmosphere-light"></div>
+  </div>
+  <header class="observatory-hero">
+    <div class="wrap">
+      <div class="hero-layout">
+        <div class="hero-copy">
+          <span class="section-kicker">AGRICULTURAL QUALITY LAB</span>
+          <h1>PalmGrade AI</h1>
+          <p class="byline">By Yuvanesan Vijayan</p>
+          <p class="hero-description">Oil palm fruit ripeness classification</p>
+        </div>
+        <figure class="specimen">
+          <div class="specimen-stage-slot"><div class="specimen-stage">
+            <div class="specimen-orbit" aria-hidden="true"></div>
+            <img class="ffb-fallback" src="./ffb-fallback.svg" alt="Illustration of an oil palm fresh fruit bunch">
+            <canvas class="ffb-canvas" aria-hidden="true"></canvas>
+          </div></div>
+          <figcaption><span>FIG. 01</span> &nbsp; Oil palm fresh fruit bunch</figcaption>
+        </figure>
+      </div>
+    </div>
+  </header>
+  <!-- Legacy illustration retained for the Streamlit dashboard's shared fragment. -->
+  <template>
+    <!-- palm-art:start -->
+    <div class="palm-art" aria-hidden="true">
+      <svg class="palm-crown" viewBox="0 0 210 105" fill="none">
+        <path d="M106 102 Q105 51 119 9" stroke="#86612d" stroke-width="9" stroke-linecap="round"/>
+        <g fill="#80a85d" stroke="#547e42" stroke-width="1.2">
+          <path d="M111 39 Q70 0 9 14 Q66 13 110 45Z"/>
+          <path d="M112 37 Q74 11 22 36 Q73 26 111 45Z"/>
+          <path d="M114 33 Q147 1 202 12 Q151 18 114 42Z"/>
+          <path d="M114 39 Q161 14 204 38 Q155 29 111 47Z"/>
+          <path d="M112 28 Q93 0 68 2 Q91 11 111 36Z"/>
+          <path d="M117 23 Q128 3 153 1 Q132 12 115 33Z"/>
+        </g>
+      </svg>
+      <div class="fruit-bunch">
+        <i class="palm-fruit tone-0" style="--x:19.8px;--y:-51.4px;--z:0.0px;--size:17px"></i>
+        <i class="palm-fruit tone-1" style="--x:-15.5px;--y:-50.1px;--z:11.7px;--size:18px"></i>
+        <i class="palm-fruit tone-2" style="--x:2.0px;--y:-48.9px;--z:-18.2px;--size:19px"></i>
+        <i class="palm-fruit tone-3" style="--x:14.3px;--y:-47.6px;--z:15.3px;--size:20px"></i>
+        <i class="palm-fruit tone-0" style="--x:-24.4px;--y:-46.4px;--z:-3.5px;--size:21px"></i>
+        <i class="palm-fruit tone-1" style="--x:21.9px;--y:-45.1px;--z:-11.4px;--size:22px"></i>
+        <i class="palm-fruit tone-2" style="--x:-7.0px;--y:-43.9px;--z:21.5px;--size:17px"></i>
+        <i class="palm-fruit tone-3" style="--x:-13.0px;--y:-42.6px;--z:-20.5px;--size:18px"></i>
+        <i class="palm-fruit tone-0" style="--x:27.5px;--y:-41.4px;--z:8.2px;--size:19px"></i>
+        <i class="palm-fruit tone-1" style="--x:-28.1px;--y:-40.1px;--z:9.5px;--size:20px"></i>
+        <i class="palm-fruit tone-2" style="--x:13.3px;--y:-38.9px;--z:-23.3px;--size:21px"></i>
+        <i class="palm-fruit tone-3" style="--x:9.7px;--y:-37.6px;--z:25.3px;--size:22px"></i>
+        <i class="palm-fruit tone-0" style="--x:-28.9px;--y:-36.4px;--z:-13.7px;--size:17px"></i>
+        <i class="palm-fruit tone-1" style="--x:33.5px;--y:-35.1px;--z:-6.0px;--size:18px"></i>
+        <i class="palm-fruit tone-2" style="--x:-20.2px;--y:-33.9px;--z:23.6px;--size:19px"></i>
+        <i class="palm-fruit tone-3" style="--x:-4.6px;--y:-32.6px;--z:-29.3px;--size:20px"></i>
+        <i class="palm-fruit tone-0" style="--x:28.2px;--y:-31.4px;--z:19.5px;--size:21px"></i>
+        <i class="palm-fruit tone-1" style="--x:-37.6px;--y:-30.1px;--z:1.3px;--size:22px"></i>
+        <i class="palm-fruit tone-2" style="--x:27.2px;--y:-28.9px;--z:-22.2px;--size:17px"></i>
+        <i class="palm-fruit tone-3" style="--x:-1.8px;--y:-27.6px;--z:32.0px;--size:18px"></i>
+        <i class="palm-fruit tone-0" style="--x:-25.5px;--y:-26.4px;--z:-25.1px;--size:19px"></i>
+        <i class="palm-fruit tone-1" style="--x:40.1px;--y:-25.1px;--z:4.4px;--size:20px"></i>
+        <i class="palm-fruit tone-2" style="--x:-33.7px;--y:-23.9px;--z:19.2px;--size:21px"></i>
+        <i class="palm-fruit tone-3" style="--x:9.1px;--y:-22.6px;--z:-33.3px;--size:22px"></i>
+        <i class="palm-fruit tone-0" style="--x:20.9px;--y:-21.4px;--z:30.0px;--size:17px"></i>
+        <i class="palm-fruit tone-1" style="--x:-40.6px;--y:-20.1px;--z:-10.6px;--size:18px"></i>
+        <i class="palm-fruit tone-2" style="--x:39.1px;--y:-18.9px;--z:-14.8px;--size:19px"></i>
+        <i class="palm-fruit tone-3" style="--x:-16.8px;--y:-17.6px;--z:32.9px;--size:20px"></i>
+        <i class="palm-fruit tone-0" style="--x:-14.8px;--y:-16.4px;--z:-33.8px;--size:21px"></i>
+        <i class="palm-fruit tone-1" style="--x:39.1px;--y:-15.1px;--z:16.9px;--size:22px"></i>
+        <i class="palm-fruit tone-2" style="--x:-43.0px;--y:-13.9px;--z:9.3px;--size:17px"></i>
+        <i class="palm-fruit tone-3" style="--x:24.2px;--y:-12.6px;--z:-30.9px;--size:18px"></i>
+        <i class="palm-fruit tone-0" style="--x:7.6px;--y:-11.4px;--z:36.3px;--size:19px"></i>
+        <i class="palm-fruit tone-1" style="--x:-35.7px;--y:-10.1px;--z:-22.7px;--size:20px"></i>
+        <i class="palm-fruit tone-2" style="--x:45.1px;--y:-8.9px;--z:-3.1px;--size:21px"></i>
+        <i class="palm-fruit tone-3" style="--x:-30.8px;--y:-7.6px;--z:27.3px;--size:22px"></i>
+        <i class="palm-fruit tone-0" style="--x:0.2px;--y:-6.4px;--z:-37.3px;--size:17px"></i>
+        <i class="palm-fruit tone-1" style="--x:30.5px;--y:-5.1px;--z:27.6px;--size:18px"></i>
+        <i class="palm-fruit tone-2" style="--x:-45.3px;--y:-3.9px;--z:-3.4px;--size:19px"></i>
+        <i class="palm-fruit tone-3" style="--x:36.2px;--y:-2.6px;--z:-22.5px;--size:20px"></i>
+        <i class="palm-fruit tone-0" style="--x:-8.1px;--y:-1.4px;--z:36.6px;--size:21px"></i>
+        <i class="palm-fruit tone-1" style="--x:-24.1px;--y:-0.1px;--z:-31.4px;--size:22px"></i>
+        <i class="palm-fruit tone-2" style="--x:43.4px;--y:1.1px;--z:9.8px;--size:17px"></i>
+        <i class="palm-fruit tone-3" style="--x:-39.9px;--y:2.4px;--z:16.8px;--size:18px"></i>
+        <i class="palm-fruit tone-0" style="--x:15.5px;--y:3.6px;--z:-34.3px;--size:19px"></i>
+        <i class="palm-fruit tone-1" style="--x:16.7px;--y:4.9px;--z:33.7px;--size:20px"></i>
+        <i class="palm-fruit tone-2" style="--x:-39.8px;--y:6.1px;--z:-15.5px;--size:21px"></i>
+        <i class="palm-fruit tone-3" style="--x:41.8px;--y:7.4px;--z:-10.6px;--size:22px"></i>
+        <i class="palm-fruit tone-0" style="--x:-21.9px;--y:8.6px;--z:30.7px;--size:17px"></i>
+        <i class="palm-fruit tone-1" style="--x:-9.0px;--y:9.9px;--z:-34.4px;--size:18px"></i>
+        <i class="palm-fruit tone-2" style="--x:34.6px;--y:11.1px;--z:20.2px;--size:19px"></i>
+        <i class="palm-fruit tone-3" style="--x:-41.7px;--y:12.4px;--z:4.3px;--size:20px"></i>
+        <i class="palm-fruit tone-0" style="--x:26.9px;--y:13.6px;--z:-25.9px;--size:21px"></i>
+        <i class="palm-fruit tone-1" style="--x:1.5px;--y:14.9px;--z:33.6px;--size:22px"></i>
+        <i class="palm-fruit tone-2" style="--x:-28.4px;--y:16.1px;--z:-23.6px;--size:17px"></i>
+        <i class="palm-fruit tone-3" style="--x:39.8px;--y:17.4px;--z:1.7px;--size:18px"></i>
+        <i class="palm-fruit tone-0" style="--x:-30.2px;--y:18.6px;--z:20.5px;--size:19px"></i>
+        <i class="palm-fruit tone-1" style="--x:5.3px;--y:19.9px;--z:-31.3px;--size:20px"></i>
+        <i class="palm-fruit tone-2" style="--x:21.5px;--y:21.1px;--z:25.6px;--size:21px"></i>
+        <i class="palm-fruit tone-3" style="--x:-36.3px;--y:22.4px;--z:-6.8px;--size:22px"></i>
+        <i class="palm-fruit tone-0" style="--x:31.8px;--y:23.6px;--z:-14.8px;--size:17px"></i>
+        <i class="palm-fruit tone-1" style="--x:-11.0px;--y:24.9px;--z:27.9px;--size:18px"></i>
+        <i class="palm-fruit tone-2" style="--x:-14.5px;--y:26.1px;--z:-26.1px;--size:19px"></i>
+        <i class="palm-fruit tone-3" style="--x:31.5px;--y:27.4px;--z:10.9px;--size:20px"></i>
+        <i class="palm-fruit tone-0" style="--x:-31.5px;--y:28.6px;--z:9.1px;--size:21px"></i>
+        <i class="palm-fruit tone-1" style="--x:15.3px;--y:29.9px;--z:-23.6px;--size:22px"></i>
+        <i class="palm-fruit tone-2" style="--x:7.9px;--y:31.1px;--z:25.1px;--size:17px"></i>
+        <i class="palm-fruit tone-3" style="--x:-25.8px;--y:32.4px;--z:-13.8px;--size:18px"></i>
+        <i class="palm-fruit tone-0" style="--x:29.5px;--y:33.6px;--z:-4.0px;--size:19px"></i>
+        <i class="palm-fruit tone-1" style="--x:-17.9px;--y:34.9px;--z:18.7px;--size:20px"></i>
+        <i class="palm-fruit tone-2" style="--x:-2.2px;--y:36.1px;--z:-22.9px;--size:21px"></i>
+        <i class="palm-fruit tone-3" style="--x:19.8px;--y:37.4px;--z:15.2px;--size:22px"></i>
+        <i class="palm-fruit tone-0" style="--x:-26.1px;--y:38.6px;--z:-0.2px;--size:17px"></i>
+        <i class="palm-fruit tone-1" style="--x:18.7px;--y:39.9px;--z:-13.8px;--size:18px"></i>
+        <i class="palm-fruit tone-2" style="--x:-2.3px;--y:41.1px;--z:19.7px;--size:19px"></i>
+        <i class="palm-fruit tone-3" style="--x:-13.9px;--y:42.4px;--z:-15.2px;--size:20px"></i>
+        <i class="palm-fruit tone-0" style="--x:21.8px;--y:43.6px;--z:3.3px;--size:21px"></i>
+        <i class="palm-fruit tone-1" style="--x:-17.9px;--y:44.9px;--z:9.2px;--size:22px"></i>
+        <i class="palm-fruit tone-2" style="--x:5.4px;--y:46.1px;--z:-15.9px;--size:17px"></i>
+        <i class="palm-fruit tone-3" style="--x:8.6px;--y:47.4px;--z:13.9px;--size:18px"></i>
+        <i class="palm-fruit tone-0" style="--x:-16.9px;--y:48.6px;--z:-5.2px;--size:19px"></i>
+        <i class="palm-fruit tone-1" style="--x:15.7px;--y:49.9px;--z:-5.2px;--size:20px"></i>
+        <i class="palm-fruit tone-2" style="--x:-6.9px;--y:51.1px;--z:11.8px;--size:21px"></i>
+        <i class="palm-fruit tone-3" style="--x:-4.3px;--y:52.4px;--z:-11.7px;--size:22px"></i>
+        <i class="palm-fruit tone-0" style="--x:11.9px;--y:53.6px;--z:5.8px;--size:17px"></i>
+        <i class="palm-fruit tone-1" style="--x:-12.4px;--y:54.9px;--z:2.1px;--size:18px"></i>
+        <i class="palm-fruit tone-2" style="--x:6.8px;--y:56.1px;--z:-7.8px;--size:19px"></i>
+        <i class="palm-fruit tone-3" style="--x:1.3px;--y:57.4px;--z:8.6px;--size:20px"></i>
+        <i class="palm-fruit tone-0" style="--x:-7.2px;--y:58.6px;--z:-5.1px;--size:21px"></i>
+        <i class="palm-fruit tone-1" style="--x:8.4px;--y:59.9px;--z:-0.2px;--size:22px"></i>
+        <i class="palm-fruit tone-2" style="--x:-5.3px;--y:61.1px;--z:4.2px;--size:17px"></i>
+        <i class="palm-fruit tone-3" style="--x:0.4px;--y:62.4px;--z:-5.2px;--size:18px"></i>
+      </div>
+    </div>
+    <!-- palm-art:end -->
+  </template>
   <main class="wrap">
-    <section class="intro"><h2>Grade a fruit bunch</h2>
+    <section class="intro"><span class="section-kicker">ANALYSIS WORKSPACE</span><h2>Grade a fruit bunch</h2>
       <p>Upload a clear image, capture one with your camera or select a fruit example. Images are checked before grading in your browser.</p></section>
     <section class="card gallery" aria-labelledby="sample-heading">
       <div class="gallery-head"><div><h3 id="sample-heading">Try a sample image</h3><p class="muted">Select an image to run the two-stage pipeline. Labels identify the source examples.</p></div>
@@ -29,7 +171,7 @@
     </section>
     <div class="grid">
       <section class="card"><h3>1 · Image input</h3>
-        <label class="upload" for="file">Choose an image <small>JPEG or PNG · up to 15 MB</small></label>
+        <label class="upload" for="file" tabindex="0" role="button" aria-label="Choose an image">Choose an image <small>JPEG or PNG · up to 15 MB</small></label>
         <input id="file" type="file" accept="image/jpeg,image/png">
         <div class="actions"><button id="camera">Open camera</button><button id="capture" hidden>Capture</button>
           <button id="stop" hidden>Stop camera</button></div>
@@ -38,17 +180,16 @@
       </section>
       <section class="card"><h3>2 · Classification</h3>
         <div id="status" role="status" aria-live="polite">Waiting for an image.</div>
-        <div id="prediction" hidden><div class="eyebrow dark">PREDICTED RIPENESS</div>
+        <div id="prediction" aria-live="polite" hidden><div class="eyebrow dark">PREDICTED RIPENESS</div>
           <div id="category"></div><div class="stats"><div><small>Confidence</small><strong id="confidence"></strong></div>
           <div><small>Inference time</small><strong id="latency"></strong></div></div>
           <p id="warning" class="warning" hidden>Low confidence. Review the image and seek human grading.</p>
           <h4>Class probabilities</h4><div id="bars"></div>
+          <button id="download-report" class="report-button" type="button" disabled>Download Prediction Report (PDF)</button>
+          <p id="report-status" class="report-status" role="status" aria-live="polite"></p>
         </div>
       </section>
     </div>
-    <section class="card details"><h3>Model information</h3><p id="model">Loading model information…</p>
-      <p class="warning">Independent challenge warning · Only 2 of 5 valid Commons bunch images passed validation. This prototype can reject genuine bunches.</p><p id="pipeline">Loading two-stage results…</p><p>Confidence is a model score and may be poorly calibrated. Lighting, background and unseen farms can affect results. Verify uncertain grades with a human. A photograph cannot establish internal fruit quality.</p>
-    </section>
   </main>
   <footer class="wrap">PalmGrade AI · UniMAP IMJ41203 · Decision-support prototype</footer>
 </body>
