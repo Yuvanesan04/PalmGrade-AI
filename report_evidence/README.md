@@ -25,3 +25,9 @@ The screenshots contain public dashboard content and attributed demo images. The
 Times are individual browser measurements and vary by device. Gallery labels describe the source examples. The Partially Ripe example was classified as Fully Ripe in this test.
 
 The upload of the public Immature example produced Immature at 89.2%. Clearing input removed the prediction and download. Repeated predictions and the non-fruit rejection were verified. The downloaded PDF contained Fully Ripe, 75.0%, 749.9 ms and all five displayed probabilities. The camera control was tried, but no usable camera stream was available for a capture test.
+
+## Final report revision
+
+See the [held-out live verification and revised figures](final_revision_v1/REPORT_REVISION.md).
+The revision includes ten actual dashboard screenshots, offline comparisons and
+the project owner's reported mobile-camera verification.

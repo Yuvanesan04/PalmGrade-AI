@@ -1,0 +1,310 @@
+{
+  "url": "https://yuvanesan04.github.io/PalmGrade-AI/",
+  "captured_utc": "2027-01-02T19:15:06.139316+00:00",
+  "selection": "Highest recorded confidence first within each true-class/correctness stratum, limited to 12 attempts per stratum. Only issued dashboard grades are pictured.",
+  "test_count": 709,
+  "selected": [
+    {
+      "id": "0_correct",
+      "path": "0Immature/Immature192.jpg",
+      "image_sha256": "424050e764fdba598295bdb7af77d1c402386e764e0d01d3ce8d81644fcb711c",
+      "actual": "Immature",
+      "offline_recorded_class": "Immature",
+      "offline_recorded_probabilities": [
+        1.0,
+        2.2768156175516363e-13,
+        1.9775461823634544e-10,
+        9.024719448309793e-13,
+        5.0660458467133296e-11
+      ],
+      "dashboard_class": "Immature",
+      "dashboard_confidence": "100.0%",
+      "dashboard_latency": "456.0 ms",
+      "dashboard_probabilities_rounded": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "status": "Validation passed. Classification complete.",
+      "screenshot": "0_correct.png"
+    },
+    {
+      "id": "0_incorrect",
+      "path": "0Immature/Immature513.jpg",
+      "image_sha256": "25208d1925c625f83afe28f9c2f6ef90fda6e88145f853ed3c7da481a57a4ec0",
+      "actual": "Immature",
+      "offline_recorded_class": "Fully Ripe",
+      "offline_recorded_probabilities": [
+        0.0005130801582708955,
+        2.9984646971570328e-05,
+        0.9994550347328186,
+        1.8560868966233102e-06,
+        2.7652260925492556e-08
+      ],
+      "dashboard_class": "Fully Ripe",
+      "dashboard_confidence": "100.0%",
+      "dashboard_latency": "413.3 ms",
+      "dashboard_probabilities_rounded": [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "status": "Validation passed. Classification complete.",
+      "screenshot": "0_incorrect.png"
+    },
+    {
+      "id": "1_correct",
+      "path": "1PartiallyRipe/PartiallyRipe185.jpg",
+      "image_sha256": "d5aa354d7cffc44b38907a0751e4ce386a9359afa36cd6dc9c57fefe0d453abc",
+      "actual": "Partially Ripe",
+      "offline_recorded_class": "Partially Ripe",
+      "offline_recorded_probabilities": [
+        2.184928238335715e-09,
+        1.0,
+        2.040965313421239e-11,
+        1.4416559038134963e-13,
+        1.2991994004236534e-17
+      ],
+      "dashboard_class": "Partially Ripe",
+      "dashboard_confidence": "100.0%",
+      "dashboard_latency": "502.9 ms",
+      "dashboard_probabilities_rounded": [
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "status": "Validation passed. Classification complete.",
+      "screenshot": "1_correct.png"
+    },
+    {
+      "id": "1_incorrect",
+      "path": "1PartiallyRipe/PartiallyRipe466.jpg",
+      "image_sha256": "cec77ee407a44baad3a94a5103f68ef919a5b373319a35df6c350418ccd73624",
+      "actual": "Partially Ripe",
+      "offline_recorded_class": "Fully Ripe",
+      "offline_recorded_probabilities": [
+        3.4952503483509645e-05,
+        3.0354032787727192e-05,
+        0.9999313354492188,
+        3.3006620014930377e-06,
+        2.332210868871698e-08
+      ],
+      "dashboard_class": "Fully Ripe",
+      "dashboard_confidence": "100.0%",
+      "dashboard_latency": "471.7 ms",
+      "dashboard_probabilities_rounded": [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "status": "Validation passed. Classification complete.",
+      "screenshot": "1_incorrect.png"
+    },
+    {
+      "id": "2_correct",
+      "path": "2FullyRipe/FullyRipe900.jpg",
+      "image_sha256": "56447b360b3958ee8c394f3ab3a7a2407833a7d72a4a9347f7d5f3448197934d",
+      "actual": "Fully Ripe",
+      "offline_recorded_class": "Fully Ripe",
+      "offline_recorded_probabilities": [
+        8.51320819394985e-11,
+        2.7032881141919596e-11,
+        1.0,
+        1.2882735853027467e-16,
+        3.723163098158329e-18
+      ],
+      "dashboard_class": "Fully Ripe",
+      "dashboard_confidence": "100.0%",
+      "dashboard_latency": "459.0 ms",
+      "dashboard_probabilities_rounded": [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "status": "Validation passed. Classification complete.",
+      "screenshot": "2_correct.png"
+    },
+    {
+      "id": "2_incorrect",
+      "path": "2FullyRipe/FullyRipe437.jpg",
+      "image_sha256": "cdc2142c9c9eb98486689cfa70c12028b9a00e1dff1e71b8b68745da0a7cfe06",
+      "actual": "Fully Ripe",
+      "offline_recorded_class": "Partially Ripe",
+      "offline_recorded_probabilities": [
+        9.50195226323558e-06,
+        0.9999630451202393,
+        2.7433447030489333e-05,
+        6.607132174707431e-09,
+        7.188934641804909e-15
+      ],
+      "dashboard_class": "Partially Ripe",
+      "dashboard_confidence": "100.0%",
+      "dashboard_latency": "538.6 ms",
+      "dashboard_probabilities_rounded": [
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "status": "Validation passed. Classification complete.",
+      "screenshot": "2_incorrect.png"
+    },
+    {
+      "id": "3_correct",
+      "path": "3OverRipe/OverRipe188.jpg",
+      "image_sha256": "28eda1020942e6292216a8dedc158df73bac3de2f2b76e53313b8fa3a6732c54",
+      "actual": "Overripe",
+      "offline_recorded_class": "Overripe",
+      "offline_recorded_probabilities": [
+        2.462705039896207e-10,
+        2.0965377700576937e-07,
+        7.067604457233756e-08,
+        0.9999992847442627,
+        3.6912706491420977e-07
+      ],
+      "dashboard_class": "Overripe",
+      "dashboard_confidence": "100.0%",
+      "dashboard_latency": "546.0 ms",
+      "dashboard_probabilities_rounded": [
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "status": "Validation passed. Classification complete.",
+      "screenshot": "3_correct.png"
+    },
+    {
+      "id": "3_incorrect",
+      "path": "3OverRipe/OverRipe316.jpg",
+      "image_sha256": "70e65aeec8d22a901f490095668df3aa25f906553317fb182f77aa2bc80b9d36",
+      "actual": "Overripe",
+      "offline_recorded_class": "Partially Ripe",
+      "offline_recorded_probabilities": [
+        3.7225369453608437e-09,
+        0.999993085861206,
+        4.5247141144955094e-08,
+        6.823767307650996e-06,
+        1.1523618431014127e-12
+      ],
+      "dashboard_class": "Partially Ripe",
+      "dashboard_confidence": "100.0%",
+      "dashboard_latency": "565.5 ms",
+      "dashboard_probabilities_rounded": [
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "status": "Validation passed. Classification complete.",
+      "screenshot": "3_incorrect.png"
+    },
+    {
+      "id": "4_correct",
+      "path": "4Decayed/Decayed115.jpg",
+      "image_sha256": "61f660cadc53516e15e58004214c1ace0f6467aa0f79e88e0a304282ed128a46",
+      "actual": "Decayed",
+      "offline_recorded_class": "Decayed",
+      "offline_recorded_probabilities": [
+        1.1622949998291165e-11,
+        1.151656742382932e-14,
+        1.1676322235476544e-11,
+        4.312752110990914e-08,
+        1.0
+      ],
+      "dashboard_class": "Decayed",
+      "dashboard_confidence": "100.0%",
+      "dashboard_latency": "493.8 ms",
+      "dashboard_probabilities_rounded": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "status": "Validation passed. Classification complete.",
+      "screenshot": "4_correct.png"
+    },
+    {
+      "id": "4_incorrect",
+      "path": "4Decayed/Decayed222.jpg",
+      "image_sha256": "84bfa97e716de313ab18668abeac6978ee3f25b9d046b6e884bf888bfcbdb3cd",
+      "actual": "Decayed",
+      "offline_recorded_class": "Overripe",
+      "offline_recorded_probabilities": [
+        0.0009487709612585604,
+        0.0001910552236950025,
+        2.0544014489587425e-07,
+        0.873602569103241,
+        0.12525732815265656
+      ],
+      "dashboard_class": "Overripe",
+      "dashboard_confidence": "64.0%",
+      "dashboard_latency": "513.7 ms",
+      "dashboard_probabilities_rounded": [
+        0.001,
+        0.0,
+        0.0,
+        0.64,
+        0.358
+      ],
+      "status": "Validation passed. Classification complete.",
+      "screenshot": "4_incorrect.png"
+    }
+  ],
+  "attempts": [
+    {
+      "path": "0Immature/Immature192.jpg",
+      "status": "Validation passed. Classification complete."
+    },
+    {
+      "path": "0Immature/Immature513.jpg",
+      "status": "Validation passed. Classification complete."
+    },
+    {
+      "path": "1PartiallyRipe/PartiallyRipe185.jpg",
+      "status": "Validation passed. Classification complete."
+    },
+    {
+      "path": "1PartiallyRipe/PartiallyRipe466.jpg",
+      "status": "Validation passed. Classification complete."
+    },
+    {
+      "path": "2FullyRipe/FullyRipe900.jpg",
+      "status": "Validation passed. Classification complete."
+    },
+    {
+      "path": "2FullyRipe/FullyRipe437.jpg",
+      "status": "Validation passed. Classification complete."
+    },
+    {
+      "path": "3OverRipe/OverRipe188.jpg",
+      "status": "Validation passed. Classification complete."
+    },
+    {
+      "path": "3OverRipe/OverRipe316.jpg",
+      "status": "Validation passed. Classification complete."
+    },
+    {
+      "path": "4Decayed/Decayed115.jpg",
+      "status": "Validation passed. Classification complete."
+    },
+    {
+      "path": "4Decayed/Decayed222.jpg",
+      "status": "Validation passed. Classification complete."
+    }
+  ]
+}

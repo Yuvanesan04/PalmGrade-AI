@@ -1,0 +1,21 @@
+{
+  "base_url": "https://yuvanesan04.github.io/PalmGrade-AI/",
+  "passed": true,
+  "files": {
+    "model.onnx": {
+      "live_sha256": "6253b8bc44bc425124a97caee589c0de78778c18e397290301323efef77f424d",
+      "git_blob_sha256": "6253b8bc44bc425124a97caee589c0de78778c18e397290301323efef77f424d",
+      "matches": true
+    },
+    "validator.onnx": {
+      "live_sha256": "0b0e38fd9fb6f1279e853d2e3b9ff34fda24edb6e26c25c2e4f3c6b923448c09",
+      "git_blob_sha256": "0b0e38fd9fb6f1279e853d2e3b9ff34fda24edb6e26c25c2e4f3c6b923448c09",
+      "matches": true
+    },
+    "palmgrade.js": {
+      "live_sha256": "68c3cfee3d30c1904175dfe4a9b1ba24599716e881ff30feebffcabd2d064359",
+      "git_blob_sha256": "68c3cfee3d30c1904175dfe4a9b1ba24599716e881ff30feebffcabd2d064359",
+      "matches": true
+    }
+  }
+}

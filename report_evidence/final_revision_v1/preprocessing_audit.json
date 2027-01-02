@@ -1,0 +1,85 @@
+{
+  "note": "Original TensorFlow JPEG decode and antialiased resize versus browser canvas high-quality resize. CPU inference; historical runs may use GPU math.",
+  "rows": [
+    {
+      "id": "0_correct",
+      "historical_resize_max_probability_error": 1.397409965520069e-12,
+      "browser_vs_historical_resize_max_probability_difference": 1.0321667132107137e-11,
+      "mean_absolute_pixel_difference": 2.589078903198242,
+      "historical_resize_class": "Immature",
+      "browser_resize_class": "Immature"
+    },
+    {
+      "id": "0_incorrect",
+      "historical_resize_max_probability_error": 5.597830750048161e-07,
+      "browser_vs_historical_resize_max_probability_difference": 0.00023120641708374023,
+      "mean_absolute_pixel_difference": 2.575610876083374,
+      "historical_resize_class": "Fully Ripe",
+      "browser_resize_class": "Fully Ripe"
+    },
+    {
+      "id": "1_correct",
+      "historical_resize_max_probability_error": 2.288325084975895e-11,
+      "browser_vs_historical_resize_max_probability_difference": 1.4489762723002286e-09,
+      "mean_absolute_pixel_difference": 2.0034661293029785,
+      "historical_resize_class": "Partially Ripe",
+      "browser_resize_class": "Partially Ripe"
+    },
+    {
+      "id": "1_incorrect",
+      "historical_resize_max_probability_error": 3.5762786865234375e-07,
+      "browser_vs_historical_resize_max_probability_difference": 4.916131729260087e-05,
+      "mean_absolute_pixel_difference": 2.8573765754699707,
+      "historical_resize_class": "Fully Ripe",
+      "browser_resize_class": "Fully Ripe"
+    },
+    {
+      "id": "2_correct",
+      "historical_resize_max_probability_error": 3.320538288775765e-13,
+      "browser_vs_historical_resize_max_probability_difference": 3.8365907673032495e-11,
+      "mean_absolute_pixel_difference": 3.590120792388916,
+      "historical_resize_class": "Fully Ripe",
+      "browser_resize_class": "Fully Ripe"
+    },
+    {
+      "id": "2_incorrect",
+      "historical_resize_max_probability_error": 3.5762786865234375e-07,
+      "browser_vs_historical_resize_max_probability_difference": 4.935264587402344e-05,
+      "mean_absolute_pixel_difference": 2.307443857192993,
+      "historical_resize_class": "Partially Ripe",
+      "browser_resize_class": "Partially Ripe"
+    },
+    {
+      "id": "3_correct",
+      "historical_resize_max_probability_error": 1.785394942999119e-09,
+      "browser_vs_historical_resize_max_probability_difference": 5.011914936403628e-07,
+      "mean_absolute_pixel_difference": 3.0821340084075928,
+      "historical_resize_class": "Overripe",
+      "browser_resize_class": "Overripe"
+    },
+    {
+      "id": "3_incorrect",
+      "historical_resize_max_probability_error": 2.384185791015625e-07,
+      "browser_vs_historical_resize_max_probability_difference": 4.063464075443335e-06,
+      "mean_absolute_pixel_difference": 2.0518581867218018,
+      "historical_resize_class": "Partially Ripe",
+      "browser_resize_class": "Partially Ripe"
+    },
+    {
+      "id": "4_correct",
+      "historical_resize_max_probability_error": 2.383870878475136e-12,
+      "browser_vs_historical_resize_max_probability_difference": 1.425911477781483e-08,
+      "mean_absolute_pixel_difference": 3.8906562328338623,
+      "historical_resize_class": "Decayed",
+      "browser_resize_class": "Decayed"
+    },
+    {
+      "id": "4_incorrect",
+      "historical_resize_max_probability_error": 0.0008014515042304993,
+      "browser_vs_historical_resize_max_probability_difference": 0.23389959335327148,
+      "mean_absolute_pixel_difference": 3.686525821685791,
+      "historical_resize_class": "Overripe",
+      "browser_resize_class": "Overripe"
+    }
+  ]
+}

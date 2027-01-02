@@ -1,0 +1,298 @@
+{
+  "selection": "Highest recorded confidence per actual class and correctness, per model. Illustrative examples, not a representative sample.",
+  "attribution": "Kamal et al. (2024), Mendeley Data v1, CC BY 4.0",
+  "source": "https://data.mendeley.com/datasets/424y96m6sw/1",
+  "models": {
+    "resnet50": {
+      "test_count": 709,
+      "accuracy": 0.8843441466854725,
+      "average_precision": {
+        "Immature": 0.9767721393971163,
+        "Partially Ripe": 0.9139254483641877,
+        "Fully Ripe": 0.9460349963102568,
+        "Overripe": 0.9520419278343858,
+        "Decayed": 0.9981713487972057
+      },
+      "examples": [
+        {
+          "path": "0Immature/Immature192.jpg",
+          "sha256": "424050e764fdba598295bdb7af77d1c402386e764e0d01d3ce8d81644fcb711c",
+          "actual": "Immature",
+          "predicted": "Immature",
+          "confidence": 1.0,
+          "correct": true
+        },
+        {
+          "path": "0Immature/Immature513.jpg",
+          "sha256": "25208d1925c625f83afe28f9c2f6ef90fda6e88145f853ed3c7da481a57a4ec0",
+          "actual": "Immature",
+          "predicted": "Fully Ripe",
+          "confidence": 0.9994550347328186,
+          "correct": false
+        },
+        {
+          "path": "1PartiallyRipe/PartiallyRipe185.jpg",
+          "sha256": "d5aa354d7cffc44b38907a0751e4ce386a9359afa36cd6dc9c57fefe0d453abc",
+          "actual": "Partially Ripe",
+          "predicted": "Partially Ripe",
+          "confidence": 1.0,
+          "correct": true
+        },
+        {
+          "path": "1PartiallyRipe/PartiallyRipe466.jpg",
+          "sha256": "cec77ee407a44baad3a94a5103f68ef919a5b373319a35df6c350418ccd73624",
+          "actual": "Partially Ripe",
+          "predicted": "Fully Ripe",
+          "confidence": 0.9999313354492188,
+          "correct": false
+        },
+        {
+          "path": "2FullyRipe/FullyRipe900.jpg",
+          "sha256": "56447b360b3958ee8c394f3ab3a7a2407833a7d72a4a9347f7d5f3448197934d",
+          "actual": "Fully Ripe",
+          "predicted": "Fully Ripe",
+          "confidence": 1.0,
+          "correct": true
+        },
+        {
+          "path": "2FullyRipe/FullyRipe437.jpg",
+          "sha256": "cdc2142c9c9eb98486689cfa70c12028b9a00e1dff1e71b8b68745da0a7cfe06",
+          "actual": "Fully Ripe",
+          "predicted": "Partially Ripe",
+          "confidence": 0.9999630451202393,
+          "correct": false
+        },
+        {
+          "path": "3OverRipe/OverRipe188.jpg",
+          "sha256": "28eda1020942e6292216a8dedc158df73bac3de2f2b76e53313b8fa3a6732c54",
+          "actual": "Overripe",
+          "predicted": "Overripe",
+          "confidence": 0.9999992847442627,
+          "correct": true
+        },
+        {
+          "path": "3OverRipe/OverRipe316.jpg",
+          "sha256": "70e65aeec8d22a901f490095668df3aa25f906553317fb182f77aa2bc80b9d36",
+          "actual": "Overripe",
+          "predicted": "Partially Ripe",
+          "confidence": 0.999993085861206,
+          "correct": false
+        },
+        {
+          "path": "4Decayed/Decayed115.jpg",
+          "sha256": "61f660cadc53516e15e58004214c1ace0f6467aa0f79e88e0a304282ed128a46",
+          "actual": "Decayed",
+          "predicted": "Decayed",
+          "confidence": 1.0,
+          "correct": true
+        },
+        {
+          "path": "4Decayed/Decayed222.jpg",
+          "sha256": "84bfa97e716de313ab18668abeac6978ee3f25b9d046b6e884bf888bfcbdb3cd",
+          "actual": "Decayed",
+          "predicted": "Overripe",
+          "confidence": 0.873602569103241,
+          "correct": false
+        }
+      ],
+      "figure_sha256": {
+        "resnet50_precision_recall.png": "e882eccde2b083d286b9aef3c59b8bb70bd5f7dcce767fbbcc5d2e2446c2ca65",
+        "resnet50_sample_predictions.png": "166223677e53057bd7431dbf6ce6c16cbaa31e812f3864f0a6e6e5bf59067ab1"
+      }
+    },
+    "mobilenetv2": {
+      "test_count": 709,
+      "accuracy": 0.8180535966149506,
+      "average_precision": {
+        "Immature": 0.9441991063396129,
+        "Partially Ripe": 0.8044421327032316,
+        "Fully Ripe": 0.9017367434516286,
+        "Overripe": 0.9446492378472949,
+        "Decayed": 0.9947653583752686
+      },
+      "examples": [
+        {
+          "path": "0Immature/Immature471.jpg",
+          "sha256": "1477269e52da9cc4b14f8ce1d76f223540532b32c75bad1bcdfed5fbe50dac49",
+          "actual": "Immature",
+          "predicted": "Immature",
+          "confidence": 1.0,
+          "correct": true
+        },
+        {
+          "path": "0Immature/Immature518.jpg",
+          "sha256": "be8a2d96e5f3558ca171253e5cb0ca9233ee6d222cb8f9f41513d97f1f98887e",
+          "actual": "Immature",
+          "predicted": "Fully Ripe",
+          "confidence": 0.9940172433853149,
+          "correct": false
+        },
+        {
+          "path": "1PartiallyRipe/PartiallyRipe568.jpg",
+          "sha256": "d0151db3f7daa16287b139d18b11bde765caa07c5a0d8f72f15777d2d8fad904",
+          "actual": "Partially Ripe",
+          "predicted": "Partially Ripe",
+          "confidence": 0.9994366765022278,
+          "correct": true
+        },
+        {
+          "path": "1PartiallyRipe/PartiallyRipe648.jpg",
+          "sha256": "f86f91f528d2f15e69640f9632b241278ba8f2fb4263e5a0ff8f330a5a71ec9a",
+          "actual": "Partially Ripe",
+          "predicted": "Fully Ripe",
+          "confidence": 0.9903033375740051,
+          "correct": false
+        },
+        {
+          "path": "2FullyRipe/FullyRipe683.jpg",
+          "sha256": "765b48c4ee21e7f1d20aa0f17024ae6afed243b22af0fa0084a217d9b9cf8d71",
+          "actual": "Fully Ripe",
+          "predicted": "Fully Ripe",
+          "confidence": 0.9996674060821533,
+          "correct": true
+        },
+        {
+          "path": "2FullyRipe/FullyRipe18.jpg",
+          "sha256": "4285512be8e052e3b609edcbd48c334db1c18a26eaaeacc6b6e80c1a48b2d6db",
+          "actual": "Fully Ripe",
+          "predicted": "Partially Ripe",
+          "confidence": 0.9970134496688843,
+          "correct": false
+        },
+        {
+          "path": "3OverRipe/OverRipe62.jpg",
+          "sha256": "a2aee04f48a532a138138336236cae60d524f0ae433335f9fb68240f26a2a450",
+          "actual": "Overripe",
+          "predicted": "Overripe",
+          "confidence": 0.9992364645004272,
+          "correct": true
+        },
+        {
+          "path": "3OverRipe/OverRipe332.jpg",
+          "sha256": "b595594de838c3c8633ccd97596196b8fd28216dc369fcff89876cee4b64046b",
+          "actual": "Overripe",
+          "predicted": "Partially Ripe",
+          "confidence": 0.9956933856010437,
+          "correct": false
+        },
+        {
+          "path": "4Decayed/Decayed245.jpg",
+          "sha256": "c3312ae454d389429b000baf9596605b79a175ddffb92fe809f081dd7ee50b65",
+          "actual": "Decayed",
+          "predicted": "Decayed",
+          "confidence": 0.9999724626541138,
+          "correct": true
+        },
+        {
+          "path": "4Decayed/Decayed399.jpg",
+          "sha256": "f667720e51ec22e9e3b999962cf3da4d7fac7a1aaec5220d26a10860df70f54b",
+          "actual": "Decayed",
+          "predicted": "Overripe",
+          "confidence": 0.889784038066864,
+          "correct": false
+        }
+      ],
+      "figure_sha256": {
+        "mobilenetv2_precision_recall.png": "4aa4a4abe84709b42b8db28c9b72a3c339654b6d2c0917ccd59a88c8810659cb",
+        "mobilenetv2_sample_predictions.png": "74af9f9a1dd4a410c0987148986778523a8f264f79956275f6ca72d877bdd050"
+      }
+    },
+    "efficientnetb0": {
+      "test_count": 709,
+      "accuracy": 0.8222849083215797,
+      "average_precision": {
+        "Immature": 0.9567797101009267,
+        "Partially Ripe": 0.8475100152946331,
+        "Fully Ripe": 0.9415337759647531,
+        "Overripe": 0.9471458146215487,
+        "Decayed": 0.9953730709344502
+      },
+      "examples": [
+        {
+          "path": "0Immature/Immature503.jpg",
+          "sha256": "b3553f844bc7c4fdc09b4df1c0f53ba01089654c9ad8ce6a2c18ab1d7b10cbdd",
+          "actual": "Immature",
+          "predicted": "Immature",
+          "confidence": 1.0,
+          "correct": true
+        },
+        {
+          "path": "0Immature/Immature531.jpg",
+          "sha256": "8673fc55267c4af2a4f07ffe915ffa31bf941536c473aa42c2c5edf7e7ab2846",
+          "actual": "Immature",
+          "predicted": "Fully Ripe",
+          "confidence": 0.9759833216667175,
+          "correct": false
+        },
+        {
+          "path": "1PartiallyRipe/PartiallyRipe699.jpg",
+          "sha256": "b28d101167d7c9c32287962c95cd0af26f8e325441b55f0951f1fdc6dafbd0bb",
+          "actual": "Partially Ripe",
+          "predicted": "Partially Ripe",
+          "confidence": 0.999874472618103,
+          "correct": true
+        },
+        {
+          "path": "1PartiallyRipe/PartiallyRipe251.jpg",
+          "sha256": "5891759c8859fccc09e579a7d13cce21cd1de9a3e71e0858e2957773175ef3a5",
+          "actual": "Partially Ripe",
+          "predicted": "Fully Ripe",
+          "confidence": 0.9934120774269104,
+          "correct": false
+        },
+        {
+          "path": "2FullyRipe/FullyRipe1198.jpg",
+          "sha256": "7ec8a8a13d3cf4a43f5522d9a971c13b8c34eeca3b87f8f9805768df90c02567",
+          "actual": "Fully Ripe",
+          "predicted": "Fully Ripe",
+          "confidence": 0.999957799911499,
+          "correct": true
+        },
+        {
+          "path": "2FullyRipe/FullyRipe18.jpg",
+          "sha256": "4285512be8e052e3b609edcbd48c334db1c18a26eaaeacc6b6e80c1a48b2d6db",
+          "actual": "Fully Ripe",
+          "predicted": "Partially Ripe",
+          "confidence": 0.9825266003608704,
+          "correct": false
+        },
+        {
+          "path": "3OverRipe/OverRipe461.jpg",
+          "sha256": "840ea68e2f8c1caf796843186eb8e864802d18613907a9352d2cb8ae99057ae5",
+          "actual": "Overripe",
+          "predicted": "Overripe",
+          "confidence": 0.9997914433479309,
+          "correct": true
+        },
+        {
+          "path": "3OverRipe/OverRipe332.jpg",
+          "sha256": "b595594de838c3c8633ccd97596196b8fd28216dc369fcff89876cee4b64046b",
+          "actual": "Overripe",
+          "predicted": "Partially Ripe",
+          "confidence": 0.9884595274925232,
+          "correct": false
+        },
+        {
+          "path": "4Decayed/Decayed115.jpg",
+          "sha256": "61f660cadc53516e15e58004214c1ace0f6467aa0f79e88e0a304282ed128a46",
+          "actual": "Decayed",
+          "predicted": "Decayed",
+          "confidence": 0.9999996423721313,
+          "correct": true
+        },
+        {
+          "path": "4Decayed/Decayed236.jpg",
+          "sha256": "4a2c4a52c1eca0297b759336c6fa273d71934e70abe6836b04c74b3ba7ceab52",
+          "actual": "Decayed",
+          "predicted": "Overripe",
+          "confidence": 0.7790641784667969,
+          "correct": false
+        }
+      ],
+      "figure_sha256": {
+        "efficientnetb0_precision_recall.png": "f71ce06b90211346d7808c81083cc9260ca5b76a4c7af49fe7d059f06dc0e387",
+        "efficientnetb0_sample_predictions.png": "3d91841a69abbf8d2ed28e710f66de63d930a506c10638a12318c1a916b6138e"
+      }
+    }
+  }
+}
