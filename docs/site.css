@@ -21,3 +21,30 @@ strong{display:block;font-size:1.3rem}.warning{background:#fff2d2;color:#704d0a;
 .examples{margin:14px 0}.example-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.example-grid button{padding:4px;font-size:.68rem;overflow:hidden}.example-grid img{width:100%;aspect-ratio:1;object-fit:cover;display:block;border-radius:4px}.examples small{margin-top:5px}
 
 .gallery{margin:0 0 18px}.gallery-head,.gallery-foot{display:flex;justify-content:space-between;align-items:center;gap:12px}.samples{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:12px 0}.sample{padding:6px;background:#f5faf4}.sample img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;margin-bottom:5px}.sample[aria-pressed=true],#invalid-example[aria-pressed=true]{outline:2px solid #28744a}.gallery-foot small{max-width:75%}.muted{color:#5f7466}.secondary{background:white}.examples summary{cursor:pointer;font-weight:650}@media(max-width:600px){.samples{grid-template-columns:repeat(3,minmax(0,1fr))}.gallery-head,.gallery-foot{align-items:flex-start;flex-direction:column}.gallery-foot small{max-width:100%}}
+
+
+/* Lightweight 3D photographic cards and interface motion; no new model calls. */
+.hero-layout{display:flex;align-items:center;justify-content:space-between;gap:30px;min-height:148px}
+.hero-copy{position:relative;z-index:2;flex:1}
+.hero-stack{position:relative;width:300px;height:154px;flex:0 0 300px;perspective:800px;pointer-events:none}
+.hero-photo{position:absolute;width:132px;height:132px;top:10px;left:84px;border:3px solid #d4ebcb;border-radius:17px;overflow:hidden;box-shadow:0 14px 30px #08251f8c;transform-style:preserve-3d}
+.hero-photo img{display:block;width:100%;height:100%;object-fit:cover;max-height:none}
+.hero-photo-left{transform:translateX(-76px) rotateY(-24deg) rotateZ(-12deg) scale(.81);opacity:.83}
+.hero-photo-right{transform:translateX(76px) rotateY(24deg) rotateZ(12deg) scale(.81);opacity:.83}
+.hero-photo-main{transform:translateZ(30px) rotateY(-8deg) rotateZ(-2deg);animation:hero-float 4s ease-in-out 2}
+@keyframes hero-float{0%,100%{transform:translateZ(30px) rotateY(-8deg) rotateZ(-2deg)}50%{transform:translate3d(0,-9px,42px) rotateY(8deg) rotateZ(2deg)}}
+.sample,.example-grid button{transition:transform .2s ease,box-shadow .2s ease,background .2s ease;transform-style:preserve-3d}
+@media (hover:hover) and (pointer:fine){.sample:hover,.example-grid button:hover{transform:perspective(500px) translateY(-4px) rotateX(5deg);box-shadow:0 8px 18px #173d2b26;background:#edf6eb}}
+button:focus-visible,.upload:focus-within{outline:3px solid #2a8754;outline-offset:3px}
+#prediction:not([hidden]){animation:result-enter .34s ease-out}
+@keyframes result-enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.fill{transform-origin:left center;animation:bar-grow .42s cubic-bezier(.2,.7,.2,1)}
+@keyframes bar-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.report-actions{margin-top:21px;padding-top:16px;border-top:1px solid #dbe5d9}
+.report-button{background:#226943;border-color:#226943;color:#fff;padding:12px 17px;width:100%;min-height:44px;transition:background .2s ease}
+.report-button:hover{background:#174d31}
+.report-button:disabled{opacity:.65;cursor:wait}
+#report-status{min-height:1.2em;margin-top:6px}
+@media(max-width:700px){.hero-layout{min-height:0;gap:8px}.hero-stack{flex:0 0 152px;height:88px;transform:scale(.56);transform-origin:center;width:270px}.hero-photo{left:10px}.hero-photo-left{transform:translateX(-48px) rotateY(-24deg) rotateZ(-10deg) scale(.76)}.hero-photo-right{transform:translateX(48px) rotateY(24deg) rotateZ(10deg) scale(.76)}}
+@media(max-width:420px){.hero-stack{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
